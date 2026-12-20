@@ -70,6 +70,23 @@
   .section-head{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-family:var(--serif);font-size:19px;font-weight:600}
   .section-head .bar{width:4px;height:20px;background:var(--accent);border-radius:2px}
 
+  /* ---------- 北京时间时钟 ---------- */
+  .clock-card{position:fixed;top:72px;right:34px;z-index:30;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:15px;padding:17px 22px;box-shadow:0 10px 30px rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:flex-end;gap:11px;overflow:hidden}
+  .clock-card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--study),var(--accent))}
+  .clock-main{order:1;display:flex;flex-direction:column;gap:3px;text-align:right}
+  .clock-zone{font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;font-weight:600}
+  .clock-time{font-family:"Outfit",var(--sans);font-size:47px;font-weight:600;line-height:1.05;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .clock-time .sec{color:var(--accent);font-size:34px}
+  .clock-colon{color:var(--muted);font-weight:400}
+  .clock-divider{display:none}
+  .clock-date{order:2;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+  .clock-solar{font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.4}
+  .clock-solar .week{color:var(--accent);font-size:14px;font-weight:500;margin-left:7px}
+  .clock-lunar{font-size:13px;color:var(--muted)}
+  .clock-lunar b{color:var(--study);font-weight:600}
+  .dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--travel);margin-right:7px;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+
   /* ---------- 文章卡片 ---------- */
   .post{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
   .post:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 32px rgba(0,0,0,.1)}
@@ -114,6 +131,13 @@
     .breadcrumb{display:none}
     .reader{padding:32px 24px}
     .reader h2{font-size:23px}
+    .clock-card{top:68px;right:14px;padding:12px 15px;gap:8px}
+    .clock-time{font-size:32px}
+    .clock-time .sec{font-size:24px}
+    .clock-solar{font-size:14px}
+    .clock-solar .week{display:none}
+    .clock-lunar{font-size:12px}
+    .clock-zone{font-size:10px}
   }
 </style>
 </head>
@@ -158,6 +182,20 @@
         <h1 id="heroTitle">全部文章</h1>
         <p id="heroDesc">这里记录我的生活、学习与旅行。</p>
       </div>
+
+      <!-- ============ 北京时间时钟 ============ -->
+      <div class="clock-card">
+        <div class="clock-date">
+          <div class="clock-solar"><span id="clkSolar">—</span><span class="week" id="clkWeek"></span></div>
+          <div class="clock-lunar"><span class="dot-live"></span>农历 <b id="clkLunar">—</b></div>
+        </div>
+        <div class="clock-divider"></div>
+        <div class="clock-main">
+          <div class="clock-zone">北京时间 · UTC+8</div>
+          <div class="clock-time"><span id="clkH">00</span><span class="clock-colon">:</span><span id="clkM">00</span><span class="clock-colon">:</span><span class="sec" id="clkS">00</span></div>
+        </div>
+      </div>
+
       <div class="section-head"><span class="bar"></span><span id="listTitle">最近发布</span></div>
       <div id="postList"></div>
     </div>
@@ -180,9 +218,20 @@
 /* ============================================================
    文章数据 —— 以后加文章，只要复制下面一个对象填进 POSTS 即可
    字段：title 标题 / cat 分类(生活|学习|旅行) / date 日期 /
-        tags 标签数组 / mins 阅读分钟 / excerpt 摘要 / body 正文(用 \n 分段)
+        tags 标签数组 / mins 阅读分钟 / excerpt 摘要 / body 正文(用 \n 分段) /
+        link 可选，填独立页面文件名则点击跳转到该页面而非弹层阅读
    ============================================================ */
 const POSTS = [
+  {
+    title:"精选 105 个优质学习网站",
+    cat:"学习",
+    date:"2026-12-20",
+    tags:["资源","导航","收藏"],
+    mins:2,
+    excerpt:"一份持续精选的学习资源导航，涵盖慕课平台、名校公开课、理工科、财经金融等 11 大分类，105 个站点按领域整理，即点即达。",
+    body:"这是一份持续维护的学习网站清单，收录了 105 个优质站点，分为 11 个大类：海外慕课平台、海外名校公开课、中国台湾地区高校公开课、国内高校慕课、编程、电子硬件、数学、光学、财经金融、视频知识平台等。\n\n每个站点都标注了访问类型（完全免费 / 部分免费 / 付费商业）和语言，可按分类、免费度筛选，也能直接搜索。\n\n<h3>使用说明</h3>点击下方「打开独立页面」进入完整版，支持搜索、分类筛选和免费度筛选，点卡片即可前往对应网站。",
+    link:"study-links.html"
+  },
   {
     title:"把生活过成喜欢的样子",
     cat:"生活",
@@ -286,7 +335,7 @@ function render(){
       <div class="post-foot">
         <span>⏱ ${p.mins} 分钟阅读</span>
         <span class="tags">${p.tags.map(t=>`<span>#${t}</span>`).join("")}</span>
-        <span class="read" data-post="${p.title}">阅读全文 →</span>
+        <span class="read" data-post="${p.title}">${p.link ? "打开页面 →" : "阅读全文 →"}</span>
       </div>
     </article>`).join("");
 }
@@ -294,6 +343,7 @@ function render(){
 function openPost(title){
   const p = POSTS.find(x=>x.title===title);
   if(!p) return;
+  if(p.link){ window.location.href = p.link; return; }
   $("#readerMeta").innerHTML = `<span class="badge ${p.cat}">${p.cat}</span> &nbsp; ${fmtDate(p.date)} &nbsp;·&nbsp; ${p.mins} 分钟阅读`;
   $("#readerTitle").textContent = p.title;
   $("#readerBody").innerHTML = p.body.split("\n").map(line=>{
@@ -341,9 +391,67 @@ function closeSidebar(){ $("#sidebar").classList.remove("open"); $("#mask").clas
 $("#menuBtn").addEventListener("click",openSidebar);
 $("#mask").addEventListener("click",closeSidebar);
 
+/* ================= 北京时间 + 农历时钟 ================= */
+const LUNAR_INFO=[0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,0x0d520];
+const GAN=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const ZHI=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+const ANIMALS=["鼠","牛","虎","兔","龙","蛇","马","羊","猴","鸡","狗","猪"];
+const CN_NUM=["零","一","二","三","四","五","六","七","八","九","十"];
+const CN_MONTH=["正","二","三","四","五","六","七","八","九","十","冬","腊"];
+function leapMonth(y){return LUNAR_INFO[y-1900]&0xf;}
+function leapDays(y){return leapMonth(y)?((LUNAR_INFO[y-1900]&0x10000)?30:29):0;}
+function monthDays(y,m){return (LUNAR_INFO[y-1900]&(0x10000>>m))?30:29;}
+function yearDays(y){let sum=348;for(let i=0x8000;i>0x8;i>>=1)sum+=(LUNAR_INFO[y-1900]&i)?1:0;return sum+leapDays(y);}
+function cnDay(d){if(d===10)return"初十";if(d===20)return"二十";if(d===30)return"三十";if(d<10)return"初"+CN_NUM[d];if(d<20)return"十"+CN_NUM[d-10];return"廿"+CN_NUM[d-20];}
+function solarToLunar(sy,sm,sd){
+  let offset=Math.floor((Date.UTC(sy,sm-1,sd)-Date.UTC(1900,0,31))/86400000);
+  let i,temp=0;
+  for(i=1900;i<2101&&offset>0;i++){temp=yearDays(i);offset-=temp;}
+  if(offset<0){offset+=temp;i--;}
+  const year=i,leap=leapMonth(year);let isLeap=false;
+  for(i=1;i<13&&offset>0;i++){
+    if(leap>0&&i===leap+1&&!isLeap){--i;isLeap=true;temp=leapDays(year);}else{temp=monthDays(year,i);}
+    if(isLeap&&i===leap+1)isLeap=false;
+    offset-=temp;
+  }
+  if(offset===0&&leap>0&&i===leap+1){if(isLeap)isLeap=false;else{isLeap=true;--i;}}
+  if(offset<0){offset+=temp;--i;}
+  const month=i,day=offset+1;
+  return {text:year+"年 "+(isLeap?"闰":"")+CN_MONTH[month-1]+"月"+cnDay(day)+" · "+GAN[(year-4)%10]+ZHI[(year-4)%12]+ANIMALS[(year-4)%12]+"年"};
+}
+const bjFmt=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,weekday:"long"});
+function tickClock(){
+  const o={};bjFmt.formatToParts(new Date()).forEach(p=>o[p.type]=p.value);
+  $("#clkH").textContent=o.hour;$("#clkM").textContent=o.minute;$("#clkS").textContent=o.second;
+  $("#clkSolar").textContent=`${o.year} 年 ${+o.month} 月 ${+o.day} 日`;
+  $("#clkWeek").textContent=o.weekday;
+  $("#clkLunar").textContent=solarToLunar(+o.year,+o.month,+o.day).text;
+}
+function scheduleTick(){tickClock();setTimeout(scheduleTick,1000-(Date.now()%1000)+20);}
+
 /* 初始化 */
 applyTheme(localStorage.getItem("theme") || "light");
 render();
+scheduleTick();
 </script>
 </body>
 </html>

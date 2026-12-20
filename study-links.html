@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="精选 105 个优质学习网站，涵盖慕课平台、名校公开课、理工科、财经金融等 11 大分类。" name="description">
+<title>学习网站链接大全</title>
+<link href="https://cdn.jsdelivr.net" rel="preconnect">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.1.0/600.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.1.0/700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.0/chinese-simplified-700.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fb;
+  --panel:#ffffff;
+  --text:rgba(15,23,42,0.94);
+  --text-2:rgba(15,23,42,0.62);
+  --text-3:rgba(15,23,42,0.42);
+  --accent:#2f5fd0;
+  --accent-deep:#1d3f9e;
+  --accent-soft:rgba(47,95,208,0.10);
+  --line:rgba(15,23,42,0.10);
+  --line-soft:rgba(15,23,42,0.06);
+  --free:#0f8a5f;
+  --partial:#b45309;
+  --paid:#64748b;
+  --radius:16px;
+  --shadow-1:0 1px 2px rgba(15,23,42,0.04),0 2px 8px rgba(15,23,42,0.04);
+  --shadow-2:0 4px 12px rgba(15,23,42,0.06),0 12px 32px rgba(15,23,42,0.07);
+  --shadow-3:0 12px 28px rgba(29,63,158,0.10),0 24px 56px rgba(15,23,42,0.09);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;height:auto;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:88px 24px 56px;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;
+  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 82% 30%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse 60% 70% at 82% 30%,#000 0%,transparent 72%);
+  pointer-events:none;
+}
+.hero-blob{position:absolute;right:-40px;top:-80px;width:440px;height:440px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(47,95,208,0.20),rgba(29,63,158,0.05) 55%,transparent 72%);
+  filter:blur(8px);pointer-events:none;
+}
+.hero-blob::after{content:"";position:absolute;right:120px;top:150px;width:220px;height:220px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(47,95,208,0.16),rgba(96,165,250,0.04));
+  filter:blur(4px);
+}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.35fr 0.65fr;gap:32px;align-items:center;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"Outfit",sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  padding:8px 14px;border-radius:100px;margin-bottom:24px;}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+h1{
+  font-family:"Outfit","Noto Serif SC",serif;
+  font-size:clamp(34px,5.4vw,62px);
+  font-weight:700;
+  line-height:1.12;
+  letter-spacing:-0.035em;
+  margin:0 0 20px;
+  background:linear-gradient(118deg,#0f172a 0%,#1d3f9e 62%,#2f5fd0 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.subtitle{font-size:clamp(15px,1.6vw,18px);color:var(--text-2);max-width:40ch;margin:0 0 32px;line-height:1.75;}
+.stats{display:flex;gap:40px;flex-wrap:wrap;}
+.stat .num{font-family:"Outfit",sans-serif;font-size:clamp(30px,4vw,42px);font-weight:700;line-height:1;letter-spacing:-0.03em;
+  color:var(--accent-deep);font-variant-numeric:tabular-nums;}
+.stat .lbl{font-size:13px;color:var(--text-3);margin-top:8px;letter-spacing:0.02em;}
+.hero-visual{display:flex;justify-content:center;align-items:center;}
+.orbit{position:relative;width:min(280px,60vw);aspect-ratio:1;}
+.orbit .ring{position:absolute;inset:0;border:1px solid rgba(47,95,208,0.18);border-radius:50%;}
+.orbit .ring.r2{inset:14%;border-style:dashed;border-color:rgba(47,95,208,0.22);}
+.orbit .ring.r3{inset:30%;background:linear-gradient(155deg,var(--panel),#eef3fc);border:1px solid var(--line);
+  box-shadow:var(--shadow-2);display:flex;align-items:center;justify-content:center;}
+.orbit .core{font-family:"Outfit",sans-serif;font-size:40px;font-weight:700;color:var(--accent);
+  letter-spacing:-0.04em;line-height:1;text-align:center;}
+.orbit .core small{display:block;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:0.16em;color:var(--text-3);margin-top:6px;}
+.orbit .node{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:var(--shadow-1);}
+.orbit .n1{top:6%;left:50%;} .orbit .n2{bottom:20%;right:4%;background:var(--partial);} .orbit .n3{bottom:20%;left:4%;background:var(--free);}
+
+/* ---------- Toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:20;padding-top:16px;padding-bottom:16px;
+  background:linear-gradient(180deg,var(--bg) 78%,rgba(246,248,251,0));}
+.toolbar-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+.search{position:relative;flex:1 1 320px;min-width:240px;}
+.search input{width:100%;height:52px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+  padding:0 44px 0 48px;font-size:15px;color:var(--text);box-shadow:var(--shadow-1);outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;}
+.search input::placeholder{color:var(--text-3);}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);}
+.search .ico{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--text-3);pointer-events:none;}
+.search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;
+  color:var(--text-3);border-radius:10px;cursor:pointer;font-size:20px;line-height:1;display:none;}
+.search .clear:hover{background:var(--bg);color:var(--text);}
+.filters{display:flex;gap:8px;flex-wrap:wrap;}
+.fbtn{height:44px;padding:0 16px;border:1px solid var(--line);border-radius:100px;background:var(--panel);color:var(--text-2);
+  font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all 0.2s;font-family:inherit;}
+.fbtn:hover{border-color:var(--accent);color:var(--accent);}
+.fbtn:active{transform:scale(0.97);}
+.fbtn.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:var(--shadow-2);}
+.fbtn .cdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle;}
+.cd-free{background:var(--free);} .cd-partial{background:var(--partial);} .cd-paid{background:var(--paid);}
+
+/* ---------- Category nav ---------- */
+.catnav{padding:8px 24px 24px;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;}
+.catnav::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:100px;background:transparent;
+  color:var(--text-2);font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;font-family:inherit;display:flex;align-items:center;gap:8px;}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+.chip:active{transform:scale(0.97);}
+.chip.on{background:var(--text);border-color:var(--text);color:#fff;}
+.chip .cnt{font-family:"Outfit",sans-serif;font-size:11px;opacity:0.6;font-variant-numeric:tabular-nums;}
+
+/* ---------- Main ---------- */
+main{padding:8px 0 64px;}
+.result-line{font-size:13px;color:var(--text-3);margin:0 0 32px;padding:0 2px;}
+.result-line b{color:var(--accent);font-family:"Outfit",sans-serif;font-weight:700;}
+.cgroup{margin-bottom:64px;}
+.chead{display:flex;align-items:baseline;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.chead .idx{font-family:"Outfit",sans-serif;font-size:14px;font-weight:700;color:var(--accent);letter-spacing:0.04em;}
+.chead h2{font-family:"Outfit","Noto Serif SC",serif;font-size:clamp(21px,2.4vw,28px);font-weight:700;letter-spacing:-0.02em;
+  margin:0;color:var(--text);line-height:1.3;}
+.chead .n{margin-left:auto;font-family:"Outfit",sans-serif;font-size:13px;color:var(--text-3);font-variant-numeric:tabular-nums;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px;}
+.card{
+  position:relative;display:flex;flex-direction:column;min-height:196px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  box-shadow:var(--shadow-1);transition:transform 0.28s cubic-bezier(0.2,0,0,1),box-shadow 0.28s ease,border-color 0.28s ease;
+}
+.card::before{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;border-radius:0 0 2px 2px;
+  background:linear-gradient(90deg,var(--accent),rgba(47,95,208,0));opacity:0;transition:opacity 0.28s;}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-3);border-color:rgba(47,95,208,0.32);}
+.card:hover::before{opacity:1;}
+.card:active{transform:translateY(-1px);}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.domain{font-family:"Outfit",sans-serif;font-size:12px;color:var(--text-3);letter-spacing:0.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.badge{flex:0 0 auto;font-size:11px;font-weight:600;padding:4px 9px;border-radius:100px;line-height:1.4;}
+.badge.free{color:var(--free);background:rgba(15,138,95,0.10);}
+.badge.partial{color:var(--partial);background:rgba(180,83,9,0.10);}
+.badge.paid{color:var(--paid);background:rgba(100,116,139,0.12);}
+.card h3{font-size:17px;font-weight:700;line-height:1.35;margin:0 0 10px;color:var(--text);letter-spacing:-0.01em;padding-right:20px;}
+.card .desc{font-size:13.5px;line-height:1.7;color:var(--text-2);margin:0 0 18px;flex:1;}
+.card-bottom{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line-soft);padding-top:14px;flex-wrap:wrap;}
+.tag{font-size:11px;color:var(--text-2);background:var(--bg);border:1px solid var(--line-soft);padding:3px 9px;border-radius:6px;}
+.note{font-size:11px;color:var(--text-3);}
+.go{position:absolute;right:20px;bottom:18px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+  color:var(--accent);opacity:0.55;transition:opacity 0.2s,transform 0.2s;font-size:16px;}
+.card:hover .go{opacity:1;transform:translate(2px,-2px);}
+.empty{display:none;text-align:center;padding:88px 24px;color:var(--text-3);}
+.empty .big{font-family:"Outfit",sans-serif;font-size:48px;color:var(--line);margin-bottom:16px;}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:40px 24px 56px;color:var(--text-3);font-size:13px;}
+.foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;}
+.foot-inner b{color:var(--text-2);font-weight:600;}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-visual{display:none;}
+}
+@media(max-width:640px){
+  .hero{padding:64px 24px 40px;}
+  .stats{gap:28px;}
+  .toolbar-row{flex-direction:column;align-items:stretch;}
+  .search{min-width:0;}
+  .filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none;}
+  .filters::-webkit-scrollbar{display:none;}
+  .grid{grid-template-columns:1fr;}
+  .card{min-height:0;}
+  .chead h2{font-size:20px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important;}
+}
+
+/* ---------- 返回博客导航 ---------- */
+.backnav{position:sticky;top:0;z-index:30;background:rgba(246,248,251,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.backnav-inner{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;font-size:13px;color:var(--text-3);}
+.backlink{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:100px;background:var(--panel);transition:all .2s;}
+.backlink:hover{border-color:var(--accent);box-shadow:var(--shadow-1);transform:translateX(-2px);}
+.backsep{color:var(--line);}
+@media(max-width:640px){.backnav-inner{padding-top:10px;padding-bottom:10px;}}
+</style>
+</head>
+<body>
+<nav class="backnav"><div class="wrap backnav-inner"><a href="./" class="backlink">← 返回博客</a><span class="backsep">/</span><span>学习资源</span></div></nav>
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-blob"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Curated Learning Resources · 2026</span>
+      <h1>学习网站链接大全</h1>
+      <p class="subtitle">从海外名校公开课到国内慕课平台，从编程、电子到数学与光学——一份持续精选的学习资源导航，按领域分类，即点即达。</p>
+      <div class="stats">
+        <div class="stat"><div class="num">105</div><div class="lbl">收录优质站点</div></div>
+        <div class="stat"><div class="num">11</div><div class="lbl">精心分类</div></div>
+        <div class="stat"><div class="num">60+</div><div class="lbl">免费资源</div></div>
+      </div>
+    </div>
+    <div aria-hidden="true" class="hero-visual">
+      <div class="orbit">
+        <div class="ring"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"><div class="core">105<small>SITES</small></div></div>
+        <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="toolbar">
+  <div class="wrap toolbar-row">
+    <div class="search">
+      <svg class="ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+      <input aria-label="搜索学习网站" autocomplete="off" id="q" placeholder="搜索网站名称、简介或网址…" type="search">
+      <button aria-label="清空搜索" class="clear" id="clear">×</button>
+    </div>
+    <div class="filters" id="filters">
+      <button class="fbtn on" data-access="all">全部</button>
+      <button class="fbtn" data-access="完全免费"><span class="cdot cd-free"></span>完全免费</button>
+      <button class="fbtn" data-access="部分免费"><span class="cdot cd-partial"></span>部分免费</button>
+      <button class="fbtn" data-access="付费商业"><span class="cdot cd-paid"></span>付费商业</button>
+    </div>
+  </div>
+</section>
+
+<nav aria-label="分类导航" class="catnav wrap" id="catnav"></nav>
+
+<main class="wrap">
+  <p class="result-line" id="resultLine"></p>
+  <div id="groups"></div>
+  <div class="empty" id="empty">
+    <div class="big">∅</div>
+    <div>没有找到匹配的学习网站，换个关键词试试。</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div><b>学习网站链接大全</b> · 共 105 个精选站点</div>
+    <div>数据来源于「外网学习网站链接大全」整理 · 链接是否有效以网站当期状态为准 · <a href="./" style="color:var(--accent)">返回博客</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  // 字段顺序：名称|分类|网址|简介|语言|访问类型|备注
+  var RAW = [
+    "Coursera|综合慕课平台（海外）|https://www.coursera.org|全球最大慕课平台之一，与斯坦福、密歇根等高校及谷歌、IBM 合作，提供课程、专项证书与在线学位|英文|部分免费|多数课程可免费旁听，证书付费",
+    "edX|综合慕课平台（海外）|https://www.edx.org|由哈佛与 MIT 联合创立，提供名校课程、微硕士与专业证书，学术性强|英文|部分免费|可免费旁听，认证证书付费",
+    "Udemy|综合慕课平台（海外）|https://www.udemy.com|全球最大的按需技能课程市场，涵盖编程、商业、设计等，单课买断|英文|部分免费|课程常打折至 10-20 美元，永久访问",
+    "Udacity|综合慕课平台（海外）|https://www.udacity.com|专注职业技能的纳米学位平台，AI、自动驾驶、数据分析等项目制课程|英文|付费商业|项目有人工批改",
+    "Khan Academy（可汗学院）|综合慕课平台（海外）|https://www.khanacademy.org|非营利教育平台，数学、科学、经济、计算机等基础课程，练习体系完善|中英双语|完全免费|数学与理科基础首选",
+    "FutureLearn|综合慕课平台（海外）|https://www.futurelearn.com|英国开放大学旗下平台，与全球高校合作的短课程与微证书|英文|部分免费|有限免费访问",
+    "LinkedIn Learning|综合慕课平台（海外）|https://www.linkedin.com/learning|原 Lynda.com，职场技能、商业与软件课程，与 LinkedIn 档案打通|英文|付费商业|学习记录可显示于个人档案",
+    "Skillshare|综合慕课平台（海外）|https://www.skillshare.com|创意技能平台，设计、插画、摄影、视频等项目制课程|英文|部分免费|部分课程免费",
+    "Pluralsight|综合慕课平台（海外）|https://www.pluralsight.com|面向 IT 与开发者的技术学习平台，含动手实验与技能评估|英文|付费商业|适合 IT 认证备考",
+    "Codecademy|综合慕课平台（海外）|https://www.codecademy.com|交互式编程学习平台，浏览器内直接写代码练习|中英双语|部分免费|基础课程免费",
+    "DataCamp|综合慕课平台（海外）|https://www.datacamp.com|数据科学与 AI 技能平台，浏览器内实操 Python、R、SQL|英文|部分免费|每门课首章免费",
+    "Brilliant|综合慕课平台（海外）|https://brilliant.org|数学、科学、计算机科学的互动式谜题与课程平台|英文|部分免费|适合训练理科思维",
+    "freeCodeCamp|综合慕课平台（海外）|https://www.freecodecamp.org|非营利免费编程平台，含认证课程与大量免费教程|英文|完全免费|全免费，含认证",
+    "MasterClass|综合慕课平台（海外）|https://www.masterclass.com|名人授课平台，影视、写作、商业、音乐等领域|英文|付费商业|年度订阅制",
+    "Academic Earth|综合慕课平台（海外）|https://academicearth.org|聚合哈佛、MIT、斯坦福等名校免费公开课视频|英文|完全免费|课程导航站",
+    "OpenLearning|综合慕课平台（海外）|https://www.openlearning.com|社交化学习平台，汇聚高校与企业课程|英文|部分免费|",
+    "Saylor Academy|综合慕课平台（海外）|https://www.saylor.org|非营利免费课程平台，部分课程可申请大学学分转移|英文|完全免费|",
+    "Alison|综合慕课平台（海外）|https://alison.com|免费在线课程与证书平台，商业、IT、健康等方向|英文|部分免费|证书付费",
+
+    "MIT OpenCourseWare|海外名校公开课|https://ocw.mit.edu|麻省理工课程材料全面免费开放，数学、电子工程、计算机资源极丰富|英文|完全免费|理工科宝库，无证书",
+    "Harvard Online（哈佛在线）|海外名校公开课|https://online.harvard.edu|哈佛大学在线课程与专业证书平台|英文|部分免费|",
+    "Harvard CS50|海外名校公开课|https://cs50.harvard.edu|哈佛经典计算机科学导论，全球最受欢迎的编程入门课之一|英文|完全免费|edX 认证证书付费",
+    "Stanford Online|海外名校公开课|https://online.stanford.edu|斯坦福大学在线课程、专业证书与远程学位|英文|部分免费|",
+    "Yale Open Courses（耶鲁公开课）|海外名校公开课|https://oyc.yale.edu|耶鲁大学免费公开课视频与讲义，涵盖多学科|英文|完全免费|",
+    "UC Berkeley Webcasts|海外名校公开课|https://webcast.berkeley.edu|加州大学伯克利分校公开课视频与课程材料|英文|完全免费|理工科资源丰富",
+    "Carnegie Mellon OLI|海外名校公开课|https://oli.cmu.edu|卡内基梅隆大学开放学习计划，互动式在线课程|英文|部分免费|",
+    "NPTEL（印度国家技术学习平台）|海外名校公开课|https://nptel.ac.in|印度理工学院联盟制作的工程科技课程，理工科视频与讲义齐全|英文|完全免费|理工科宝藏网站",
+    "Oxford University|海外名校公开课|https://www.ox.ac.uk|牛津大学官网，含公开讲座与开放课程资源|英文|部分免费|",
+    "Cambridge University|海外名校公开课|https://www.cam.ac.uk|剑桥大学官网，公开讲座与在线学习资源|英文|部分免费|",
+    "openHPI|海外名校公开课|https://open.hpi.de|德国波茨坦大学 HPI 免费慕课，计算机与信息系统为主|英文|完全免费|德语区精品课程",
+
+    "台湾大学开放式课程|中国台湾地区高校公开课|https://ocw.aca.ntu.edu.tw|台大开放式课程，理工、人文、商管等全视频课程，微积分、线性代数热门|中文|完全免费|中国台湾，台北",
+    "台湾清华大学开放式课程|中国台湾地区高校公开课|https://ocw.nthu.edu.tw|清华大学（中国台湾）开放课程，工程、自然科学、人文社科 200 余门|中文|完全免费|中国台湾，新竹",
+    "台湾政治大学开放式课程|中国台湾地区高校公开课|https://ctld.video.nccu.edu.tw|政大开放课程，商管、财经、人文社科见长|中文|完全免费|中国台湾，台北",
+    "成功大学开放式课程|中国台湾地区高校公开课|https://i-ocw.ctld.ncku.edu.tw|成功大学（中国台湾）开放课程，工程与科技为主|中文|完全免费|中国台湾，台南",
+    "台湾师范大学开放式课程|中国台湾地区高校公开课|http://ocw.lib.ntnu.edu.tw|台师大开放课程，教育与人文较强|中文|完全免费|中国台湾，台北",
+    "台湾开放式课程联盟 TOCC|中国台湾地区高校公开课|https://www.tocec.org.tw|中国台湾地区开放课程联盟，汇总各校 OCW 资源|中文|完全免费|",
+    "ewant 育网开放教育平台|中国台湾地区高校公开课|https://www.ewant.org|中国台湾地区高校联合慕课平台，可付费申请修课证书|中文|部分免费|",
+    "台湾磨课师课程网|中国台湾地区高校公开课|https://moocs.moe.edu.tw|中国台湾地区教育主管部门磨课师（MOOCs）课程汇总平台|中文|完全免费|",
+    "台湾大学 Coursera 专区|中国台湾地区高校公开课|https://www.coursera.org/partners/taiwan|台大在 Coursera 上的课程专区|中英双语|部分免费|",
+
+    "中国大学MOOC|国内高校公开课与慕课平台|https://www.icourse163.org|国内最大慕课平台，汇聚 800+ 高校课程，含大量理工与经管课|中文|部分免费|",
+    "学堂在线|国内高校公开课与慕课平台|https://www.xuetangx.com|清华大学发起的慕课平台，名校课程与专业证书|中文|部分免费|",
+    "国家智慧教育公共服务平台|国内高校公开课与慕课平台|https://www.smartedu.cn|教育部官方平台，汇聚基础教育、职业教育、高等教育资源|中文|完全免费|官方权威",
+    "国家高等教育智慧教育平台|国内高校公开课与慕课平台|https://higher.smartedu.cn|高等教育平台，数万门优质课程免费开放|中文|完全免费|",
+    "智慧树|国内高校公开课与慕课平台|https://www.zhihuishu.com|高校共享课与慕课平台，通识与专业课丰富|中文|部分免费|",
+    "好大学在线|国内高校公开课与慕课平台|https://www.cnmooc.org|上海交大发起的慕课平台，工程与理科课程较强|中文|部分免费|",
+    "华文慕课|国内高校公开课与慕课平台|https://www.chinesemooc.org|北京大学与阿里共建的中文慕课平台|中文|部分免费|",
+    "爱课程（中国大学视频公开课）|国内高校公开课与慕课平台|https://www.icourses.cn|国家级精品开放课程共享平台，含视频公开课与资源共享课|中文|完全免费|",
+    "网易公开课|国内高校公开课与慕课平台|https://open.163.com|国内外名校视频与 TED 演讲，带中文字幕|中英双语|完全免费|",
+    "慕课网|国内高校公开课与慕课平台|https://www.imooc.com|国内 IT 技能在线学习平台，编程与前端课程为主|中文|部分免费|",
+    "中国知网|国内高校公开课与慕课平台|https://www.cnki.net|学术文献数据库，查论文与期刊，辅助学习与研究|中文|付费商业|高校多已订阅",
+
+    "LeetCode（力扣）|理工科·计算机与编程|https://leetcode.cn|算法与数据结构刷题平台，程序员求职面试必备|中英双语|部分免费|",
+    "Stack Overflow|理工科·计算机与编程|https://stackoverflow.com|全球最大程序员问答社区|英文|完全免费|",
+    "GitHub|理工科·计算机与编程|https://github.com|全球最大代码托管平台，海量开源项目与学习资源|英文|部分免费|私有仓库付费",
+    "GeeksforGeeks|理工科·计算机与编程|https://www.geeksforgeeks.org|计算机科学教程与算法题解，面试准备资源丰富|英文|部分免费|",
+    "HackerRank|理工科·计算机与编程|https://www.hackerrank.com|编程竞赛与技能认证平台|英文|部分免费|",
+    "The Odin Project|理工科·计算机与编程|https://www.theodinproject.com|免费全栈 Web 开发学习路线|英文|完全免费|",
+    "Kaggle|理工科·计算机与编程|https://www.kaggle.com|数据科学竞赛平台，免费课程与公开数据集|英文|部分免费|谷歌旗下",
+    "MDN Web Docs|理工科·计算机与编程|https://developer.mozilla.org|Web 技术权威文档与教程|中英双语|完全免费|",
+    "Google for Developers|理工科·计算机与编程|https://developers.google.com|谷歌开发者文档与免费课程，AI、安卓、Web 等|英文|完全免费|",
+    "Microsoft Learn|理工科·计算机与编程|https://learn.microsoft.com|微软官方技术文档与免费学习路径，Azure、AI 等|中英双语|完全免费|",
+    "菜鸟教程|理工科·计算机与编程|https://www.runoob.com|国内编程语言与 Web 技术入门教程，示例丰富|中文|完全免费|",
+    "廖雪峰的官方网站|理工科·计算机与编程|https://www.liaoxuefeng.com|国内知名编程教程，Git、Python、JavaScript 等|中文|完全免费|",
+    "图灵社区|理工科·计算机与编程|https://www.ituring.com.cn|技术图书社区，编程与计算机科学文章|中文|部分免费|",
+
+    "All About Circuits|理工科·电子与硬件|https://www.allaboutcircuits.com|电子电路学习网站，从基础电路到微控制器，附技术论坛|英文|部分免费|",
+    "Electronics Tutorials|理工科·电子与硬件|https://www.electronics-tutorials.ws|电子学系统教程，电路、半导体、数字逻辑等|英文|完全免费|",
+    "SparkFun Education|理工科·电子与硬件|https://learn.sparkfun.com|开源硬件与电子制作教程，传感器、开发板|英文|完全免费|",
+    "Adafruit Learning System|理工科·电子与硬件|https://learn.adafruit.com|电子制作与创客项目教程，配合其开发板学习|英文|完全免费|",
+    "Arduino 官方教程|理工科·电子与硬件|https://docs.arduino.cc|Arduino 官方文档与项目教程，硬件入门首选|中英双语|完全免费|",
+    "EEVblog|理工科·电子与硬件|https://www.eevblog.com|电子工程博客与视频，仪器测评、电路设计与行业讨论|英文|完全免费|",
+    "CircuitLab|理工科·电子与硬件|https://www.circuitlab.com|在线电路原理图绘制与仿真工具|英文|部分免费|",
+    "Falstad 电路仿真|理工科·电子与硬件|https://www.falstad.com/circuit|浏览器交互式电路模拟器，直观演示电流电压|英文|完全免费|",
+    "TI 德州仪器|理工科·电子与硬件|https://www.ti.com|模拟与数字芯片厂商，数据手册、设计资源与培训|英文|完全免费|",
+    "Analog Devices（ADI）|理工科·电子与硬件|https://www.analog.com|模拟器件厂商，技术文章、数据手册与工程资源|英文|完全免费|",
+    "电子发烧友|理工科·电子与硬件|https://www.elecfans.com|国内电子技术社区，电路设计、元器件与方案资料|中文|部分免费|",
+    "立创EDA|理工科·电子与硬件|https://lceda.cn|国产在线 EDA 工具，原理图与 PCB 设计，含开源项目|中文|部分免费|",
+
+    "3Blue1Brown|理工科·数学|https://www.3blue1brown.com|数学可视化视频，线性代数、微积分、神经网络直观讲解|中英双语|完全免费|B 站有官方频道",
+    "Wolfram MathWorld|理工科·数学|https://mathworld.wolfram.com|数学百科全书，概念、定理与公式查询|英文|完全免费|",
+    "Art of Problem Solving|理工科·数学|https://artofproblemsolving.com|数学竞赛与解题社区，教材与论坛|英文|部分免费|",
+    "Paul's Online Math Notes|理工科·数学|https://tutorial.math.lamar.edu|微积分、线性代数、微分方程在线讲义与习题|英文|完全免费|",
+    "Math StackExchange|理工科·数学|https://math.stackexchange.com|数学问答社区，各层级问题解答|英文|完全免费|",
+    "Professor Leonard|理工科·数学|https://www.youtube.com/user/professorleonard57|数学课程频道，微积分、统计讲解详尽|英文|完全免费|",
+
+    "中国光学期刊网|理工科·光学与光子学|https://www.opticsjournal.net|中科院长春光机所旗下光学期刊门户，论文与行业资讯|中文|部分免费|",
+    "Optica（美国光学学会）|理工科·光学与光子学|https://www.optica.org|全球光学与光子学学会，期刊、会议与教育资源|英文|部分免费|原 OSA",
+    "SPIE Digital Library|理工科·光学与光子学|https://www.spiedigitallibrary.org|国际光学与光子学工程学会数字图书馆，会议论文与期刊|英文|部分免费|",
+    "RP Photonics Encyclopedia|理工科·光学与光子学|https://www.rp-photonics.com/encyclopedia.html|光子学与激光技术百科全书，条目专业详实|英文|部分免费|",
+    "Photonics Spectra|理工科·光学与光子学|https://www.photonics.com|光子学行业杂志，技术文章与产品资讯|英文|部分免费|",
+    "Laser Focus World|理工科·光学与光子学|https://www.laserfocusworld.com|激光与光子学行业媒体，技术趋势与应用|英文|部分免费|",
+
+    "Investopedia|财经金融学习|https://www.investopedia.com|全球最大金融百科，投资、理财、财务概念与模拟交易|英文|完全免费|",
+    "Corporate Finance Institute|财经金融学习|https://corporatefinanceinstitute.com|公司金融与财务建模课程，CFA/FRM 备考资源|英文|部分免费|",
+    "CFA Institute|财经金融学习|https://www.cfainstitute.org|特许金融分析师官方机构，课程与行业资讯|英文|部分免费|",
+    "Yale Financial Markets（Coursera）|财经金融学习|https://www.coursera.org/learn/financial-markets-global|耶鲁席勒教授金融市场公开课，极受欢迎|英文|部分免费|",
+    "Bloomberg|财经金融学习|https://www.bloomberg.com|全球财经媒体与终端，市场数据与金融资讯|英文|部分免费|",
+    "Reuters（路透社）|财经金融学习|https://www.reuters.com|国际财经新闻与数据|英文|部分免费|",
+    "东方财富网|财经金融学习|https://www.eastmoney.com|国内财经资讯与行情门户|中文|完全免费|",
+    "雪球|财经金融学习|https://xueqiu.com|国内投资社区，股票基金讨论与组合分享|中文|部分免费|",
+    "同花顺|财经金融学习|https://www.10jqka.com.cn|国内行情软件与财经资讯|中文|部分免费|",
+    "财新网|财经金融学习|https://www.caixin.com|国内深度财经调查与报道|中文|部分免费|",
+
+    "YouTube|综合视频与知识平台|https://www.youtube.com|全球最大视频平台，海量公开课、教程与讲座|英文|部分免费|需科学上网",
+    "YouTube EDU|综合视频与知识平台|https://www.youtube.com/edu|YouTube 官方教育频道聚合页|英文|完全免费|需科学上网",
+    "TED|综合视频与知识平台|https://www.ted.com|TED 演讲平台，科技、商业、人文等主题|中英双语|完全免费|",
+    "TED-Ed|综合视频与知识平台|https://ed.ted.com|TED 教育频道，动画短课与教师资源|英文|完全免费|",
+    "Crash Course|综合视频与知识平台|https://www.youtube.com/user/crashcourse|知名教育频道，数理化史地等系列快课|英文|完全免费|YouTube 频道",
+    "Bilibili（哔哩哔哩）|综合视频与知识平台|https://www.bilibili.com|国内视频平台，公开课与学习区资源丰富|中文|部分免费|",
+
+    "极客时间|国内综合学习平台|https://time.geekbang.org|国内 IT 与商业在线课程平台，技术专栏与训练营|中文|付费商业|",
+    "知乎|国内综合学习平台|https://www.zhihu.com|中文问答社区，知识与经验分享|中文|部分免费|",
+    "得到|国内综合学习平台|https://www.dedao.cn|知识付费平台，听书与专家课程|中文|付费商业|"
+  ];
+
+  var CATS = [
+    "综合慕课平台（海外）","海外名校公开课","中国台湾地区高校公开课","国内高校公开课与慕课平台",
+    "理工科·计算机与编程","理工科·电子与硬件","理工科·数学","理工科·光学与光子学",
+    "财经金融学习","综合视频与知识平台","国内综合学习平台"
+  ];
+
+  var items = RAW.map(function(s){
+    var p = s.split("|");
+    var url = p[2];
+    var domain = url.replace(/^https?:\/\//,"").split("/")[0];
+    return {name:p[0],cat:p[1],url:url,domain:domain,desc:p[3],lang:p[4],access:p[5],note:p[6]||""};
+  });
+
+  var state = {q:"",cat:"all",access:"all"};
+
+  function el(tag,cls,text){
+    var n=document.createElement(tag);
+    if(cls){n.className=cls;}
+    if(text!==undefined && text!==null){n.textContent=text;}
+    return n;
+  }
+  function badgeClass(a){return a==="完全免费"?"free":(a==="部分免费"?"partial":"paid");}
+
+  function buildCard(it){
+    var a=el("a","card");
+    a.setAttribute("href",it.url);
+    a.setAttribute("target","_blank");
+    a.setAttribute("rel","noopener noreferrer");
+    a.setAttribute("aria-label",it.name+"（在新窗口打开）");
+
+    var top=el("div","card-top");
+    top.appendChild(el("span","domain",it.domain));
+    top.appendChild(el("span","badge "+badgeClass(it.access),it.access));
+    a.appendChild(top);
+
+    a.appendChild(el("h3","",it.name));
+    a.appendChild(el("p","desc",it.desc));
+
+    var bottom=el("div","card-bottom");
+    bottom.appendChild(el("span","tag",it.lang));
+    if(it.note){bottom.appendChild(el("span","note",it.note));}
+    a.appendChild(bottom);
+
+    a.appendChild(el("span","go","↗"));
+    return a;
+  }
+
+  function matches(it){
+    if(state.cat!=="all" && it.cat!==state.cat){return false;}
+    if(state.access!=="all" && it.access!==state.access){return false;}
+    if(state.q){
+      var q=state.q.toLowerCase();
+      var hay=(it.name+" "+it.desc+" "+it.domain+" "+it.cat+" "+it.lang).toLowerCase();
+      if(hay.indexOf(q)===-1){return false;}
+    }
+    return true;
+  }
+
+  function render(){
+    var groups=document.getElementById("groups");
+    var resultLine=document.getElementById("resultLine");
+    var empty=document.getElementById("empty");
+    groups.textContent="";
+    var shown=0;
+
+    CATS.forEach(function(cat,idx){
+      var list=items.filter(function(it){return it.cat===cat && matches(it);});
+      if(list.length===0){return;}
+      shown+=list.length;
+      var sec=el("section","cgroup");
+      var head=el("div","chead");
+      head.appendChild(el("span","idx",String(idx+1).padStart(2,"0")));
+      head.appendChild(el("h2","",cat));
+      head.appendChild(el("span","n",list.length+" 个站点"));
+      sec.appendChild(head);
+      var grid=el("div","grid");
+      list.forEach(function(it){grid.appendChild(buildCard(it));});
+      sec.appendChild(grid);
+      groups.appendChild(sec);
+    });
+
+    resultLine.textContent="";
+    var b=el("b","",String(shown));
+    resultLine.appendChild(document.createTextNode("当前显示 "));
+    resultLine.appendChild(b);
+    resultLine.appendChild(document.createTextNode(" / "+items.length+" 个学习网站"));
+
+    empty.style.display = shown===0 ? "block" : "none";
+    updateChips();
+  }
+
+  function buildChips(){
+    var nav=document.getElementById("catnav");
+    var all=el("button","chip on","全部");
+    all.setAttribute("data-cat","all");
+    all.appendChild(el("span","cnt",String(items.length)));
+    nav.appendChild(all);
+    CATS.forEach(function(cat){
+      var n=items.filter(function(it){return it.cat===cat;}).length;
+      var c=el("button","chip",cat);
+      c.setAttribute("data-cat",cat);
+      c.appendChild(el("span","cnt",String(n)));
+      nav.appendChild(c);
+    });
+    nav.addEventListener("click",function(e){
+      var t=e.target.closest(".chip");
+      if(!t){return;}
+      state.cat=t.getAttribute("data-cat");
+      updateChips();
+      render();
+    });
+  }
+  function updateChips(){
+    var chips=document.querySelectorAll("#catnav .chip");
+    for(var i=0;i<chips.length;i++){
+      chips[i].classList.toggle("on",chips[i].getAttribute("data-cat")===state.cat);
+    }
+  }
+
+  function bind(){
+    var q=document.getElementById("q");
+    var clear=document.getElementById("clear");
+    q.addEventListener("input",function(){
+      state.q=q.value.trim();
+      clear.style.display=state.q?"block":"none";
+      render();
+    });
+    clear.addEventListener("click",function(){
+      q.value="";state.q="";clear.style.display="none";q.focus();render();
+    });
+    document.getElementById("filters").addEventListener("click",function(e){
+      var t=e.target.closest(".fbtn");
+      if(!t){return;}
+      state.access=t.getAttribute("data-access");
+      var bs=document.querySelectorAll("#filters .fbtn");
+      for(var i=0;i<bs.length;i++){bs[i].classList.toggle("on",bs[i]===t);}
+      render();
+    });
+  }
+
+  try{
+    buildChips();
+    bind();
+    render();
+  }catch(err){
+    var g=document.getElementById("groups");
+    if(g){g.appendChild(el("p","result-line","页面内容加载出现问题，请刷新重试。"));}
+  }
+})();
+</script>
+</body>
+</html>
