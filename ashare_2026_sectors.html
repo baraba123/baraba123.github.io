@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026年A股主要板块与行业公司名录</title>
+<meta name="description" content="复盘2026年A股申万一级行业涨跌，收录10大核心板块与100家代表上市公司的股票代码和官方网站。">
+<style>
+:root{--bg:#f5f7fa;--card:#ffffff;--ink:#1f2937;--muted:#64748b;--line:#e2e8f0;--accent:#1e40af;--up:#c62828;--down:#2e7d32;--soft:#eff4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.65;font-size:14px}
+.backnav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.backnav-inner{max-width:1180px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.backlink{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:100px;background:var(--card)}
+.backlink:hover{border-color:var(--accent)}
+.backsep{color:#cbd5e1}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 30px;box-shadow:0 2px 12px rgba(15,23,42,.04)}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;text-transform:uppercase}
+h1{margin:6px 0 8px;font-size:28px;line-height:1.3;color:#0f172a}
+.lead{margin:0;color:var(--muted);font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:12px;color:var(--muted)}
+.meta span{background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.meta a{color:var(--accent);text-decoration:none;font-weight:600}
+.meta a:hover{text-decoration:underline}
+.tldr{margin-top:18px;padding:14px 18px;background:var(--soft);border-left:4px solid var(--accent);border-radius:6px;font-size:14px}
+.tldr b{color:#0f172a}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi-label{font-size:12px;color:var(--muted)}
+.kpi-value{font-size:24px;font-weight:750;margin:4px 0;letter-spacing:-.02em}
+.kpi-sub{font-size:11px;color:var(--muted);line-height:1.45}
+.up{color:var(--up)} .down{color:var(--down)}
+h2{font-size:20px;margin:34px 0 12px;color:#0f172a;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:15px;margin:18px 0 8px;color:#0f172a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:0 1px 6px rgba(15,23,42,.03)}
+.source{font-size:11px;color:var(--muted);margin:8px 0 0}
+.mainline{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.ml-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ml-card .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:4px;padding:2px 8px;margin-bottom:6px}
+.ml-card.t2 .tag{background:#0f766e} .ml-card.t3 .tag{background:#b45309} .ml-card.t4 .tag{background:#64748b}
+.ml-card p{margin:0;font-size:13px;color:#334155}
+.chain{display:flex;align-items:stretch;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chain .node{flex:1;min-width:180px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px}
+.chain .node b{display:block;color:#0f172a;margin-bottom:2px}
+.chain .arrow{display:flex;align-items:center;color:var(--accent);font-weight:700;font-size:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.btn{border:1px solid var(--line);background:var(--card);color:#334155;border-radius:7px;padding:6px 14px;font-size:12px;cursor:pointer;font-weight:600}
+.btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn:hover:not(.active){border-color:var(--accent);color:var(--accent)}
+#sw1TableWrap{display:none;overflow:auto;max-height:900px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f8fafc;color:#334155;font-weight:700;position:sticky;top:0;z-index:1;font-size:12px}
+tbody tr:hover{background:#f8fbff}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:#475569}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.nav-pill{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:#334155;font-weight:600}
+.nav-pill:hover{border-color:var(--accent);color:var(--accent)}
+.nav-pill span{font-weight:700;margin-left:3px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 16px}
+#search{flex:1;min-width:220px;padding:9px 13px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:var(--card);color:var(--ink)}
+#search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,64,175,.1)}
+.hint{font-size:11px;color:var(--muted)}
+.sector-block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 6px rgba(15,23,42,.03)}
+.sector-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sector-title{font-size:17px;font-weight:750;color:#0f172a}
+.sector-idx{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:var(--soft);color:var(--accent);font-size:12px;margin-right:6px}
+.sector-code{font-size:11px;font-weight:400;color:var(--muted);margin-left:6px}
+.sector-ytd{font-size:14px;font-weight:750}
+.sector-intro{margin:12px 0 14px;color:#334155;font-size:13px}
+.co-table-wrap{overflow-x:auto}
+.co-name{font-weight:700;color:#0f172a;white-space:nowrap}
+.site-link{color:var(--accent);text-decoration:none;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+.site-link:hover{text-decoration:underline}
+.ext{font-family:inherit;color:#64748b}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.step .n{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;margin-right:6px}
+.step h3{display:inline;margin:0;font-size:14px}
+.step ul{margin:10px 0 0;padding-left:18px;color:#334155;font-size:12.5px}
+.step li{margin-bottom:6px}
+.warn{margin-top:16px;background:#fff8e6;border:1px solid #f5d38a;border-left:4px solid #d97706;border-radius:8px;padding:12px 16px;font-size:13px;color:#78350f}
+.disclaimer{margin-top:28px;padding:14px 18px;background:#f1f5f9;border:1px solid var(--line);border-radius:8px;font-size:12px;color:#475469}
+.empty{display:none;text-align:center;color:var(--muted);padding:26px;background:var(--card);border:1px dashed var(--line);border-radius:10px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.mainline,.steps{grid-template-columns:1fr}}
+@media print{.tabs,.toolbar,.nav{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<nav class="backnav" aria-label="文章导航">
+  <div class="backnav-inner"><a class="backlink" href="./">← 返回博客</a><span class="backsep">/</span><span>学习 · 2026年A股行业研究</span></div>
+</nav>
+<div class="wrap">
+
+<div class="hero">
+  <div class="eyebrow">A股行业研究 · 2026年度复盘与公司名录</div>
+  <h1>2026年A股主要板块与行业公司名录</h1>
+  <p class="lead">申万一级行业分类主线 · 31行业全年涨跌 · 10大核心板块 × 10家代表公司（共100家）· 官网一键直达 · 行业深度调研方法</p>
+  <div class="meta">
+    <span>行情截至 2026-12-25 收盘（12/26 周六休市）</span>
+    <span>年内口径：2026-01-05 前收盘 → 2026-12-25 收盘</span>
+    <span>数据源：westock-data / westock-screener 行情与公司档案</span>
+    <a href="https://docs.qq.com/aio/DQ25HSENBbGh2bVR5?_fid=CnGHCAlhvmTy" target="_blank" rel="noopener noreferrer">打开同名腾讯在线文档 ↗</a>
+  </div>
+  <div class="tldr">
+    <b>核心结论：</b>2026年A股<b>前高后低、结构极端分化</b>。上半年AI算力一枝独秀（通信 +209.69%、电子 +177.42%，截至6/30），下半年资金切向煤炭、银行等高股息防御资产；全年31个申万一级行业<b>仅煤炭（+18.07%）、银行（+7.40%）收涨</b>。来源：westock-data 行情指标；东方财富证券投顾（2026-12-22）、证券时报（2026-12-26），媒体口径需核实原文。
+  </div>
+  <div class="kpis"><div class="kpi"><div class="kpi-label">上证指数年内</div><div class="kpi-value down">-10.36%</div><div class="kpi-sub">前高后低，5月14日见高点4258.86</div></div>
+<div class="kpi"><div class="kpi-label">煤炭（申万第一）</div><div class="kpi-value up">+18.07%</div><div class="kpi-sub">31个一级行业中涨幅第一</div></div>
+<div class="kpi"><div class="kpi-label">银行（申万第二）</div><div class="kpi-value up">+7.40%</div><div class="kpi-sub">下半年红利资产核心</div></div>
+<div class="kpi"><div class="kpi-label">创业板指年内</div><div class="kpi-value down">-31.65%</div><div class="kpi-sub">小盘成长回撤最深</div></div>
+<div class="kpi"><div class="kpi-label">电力设备（垫底）</div><div class="kpi-value down">-36.07%</div><div class="kpi-sub">新能源产能出清阶段</div></div></div>
+  <p class="source">来源：westock-data 宽基与申万一级行业行情指标，2026-01-05前收盘至2026-12-25收盘；红涨绿跌（中国市场习惯）。</p>
+</div>
+
+<h2>一、行情主线与强弱排序</h2>
+<div class="mainline">
+  <div class="ml-card t1"><span class="tag">第一梯队 · 全年胜出</span><p><b>红利防御</b>：煤炭 +18.07%、银行 +7.40%、石油石化 -0.77%、公用事业 -3.01%。低利率与确定性现金流被重新定价；但银行拥挤度已升至高位，需区分「逻辑好」与「位置高」。</p></div>
+  <div class="ml-card t2"><span class="tag">第二梯队 · 结构修复</span><p><b>医药服务与大众消费</b>：医疗服务近250日 +26.53%，食品饮料近60日 +14.65%；创新药 BD 订单与上游原料低位改善毛利率，属结构性修复而非全行业普涨。</p></div>
+  <div class="ml-card t3"><span class="tag">第三梯队 · 高波动主线</span><p><b>AI算力与半导体</b>：上半年通信 +209.69%、电子 +177.42%，下半年近60日分别 -45.66%、-33.86%；产业趋势未破但筹码拥挤，进入估值消化。</p></div>
+  <div class="ml-card t4"><span class="tag">承压端 · 产能出清</span><p><b>新能源与地产链</b>：电力设备 -36.07%、商贸零售 -36.02%、房地产 -31.50%；光伏组件、风电整机、电动乘用车等细分受扩产后供给出清压制。</p></div>
+</div>
+<h3>资金切换路径（2026年上半年 → 下半年）</h3>
+<div class="chain">
+  <div class="node"><b>1—5月：科技主升</b>通信 +55.93%、电子 +45.84%、科创50 +30.29%（第一财经，需核实原文）</div>
+  <div class="arrow">→</div>
+  <div class="node"><b>7月：高低切换</b>电子、通信单月分别 -34.72%、-31.90%；银行单月 +11.57%，42家上市银行全线收红</div>
+  <div class="arrow">→</div>
+  <div class="node"><b>下半年：红利占优</b>银行约 +20.9%、红利低波 +13.0%；科创50约 -37.4%、创业板指约 -43.2%（同花顺，2026-12-03，需核实原文）</div>
+</div>
+<p class="source">数据口径与来源：westock-data 区间行情、东方财富网与同花顺报道（2026年，非一手来源，需核实原文）；中信建投提示银行综合拥挤度由6月末30.13分升至11月20日88.10分、中证银行股息率回落至约4.50%（2026-12-03，研报口径需核实原文）。</p>
+
+<h2>二、申万31个一级行业涨跌幅对比</h2>
+<div class="card">
+  <div class="tabs">
+    <button class="btn active" id="btnYtd" type="button">年内涨跌幅</button>
+    <button class="btn" id="btn60" type="button">近60日涨跌幅</button>
+    <span style="flex:1"></span>
+    <button class="btn active" id="btnChart" type="button">图表</button>
+    <button class="btn" id="btnTable" type="button">表格</button>
+  </div>
+  <div id="sw1Chart" style="width:100%;height:900px;"></div>
+  <div id="sw1TableWrap">
+    <table><thead><tr><th>申万一级行业</th><th>板块代码</th><th class="num">年内涨跌幅</th><th class="num">近60日涨跌幅</th></tr></thead><tbody><tr><td>煤炭</td><td class="mono">pt01801950</td><td class="num up">+18.07%</td><td class="num down">-2.87%</td></tr>
+<tr><td>银行</td><td class="mono">pt01801780</td><td class="num up">+7.40%</td><td class="num up">+8.51%</td></tr>
+<tr><td>石油石化</td><td class="mono">pt01801960</td><td class="num down">-0.77%</td><td class="num down">-4.47%</td></tr>
+<tr><td>家用电器</td><td class="mono">pt01801110</td><td class="num down">-2.51%</td><td class="num up">+5.82%</td></tr>
+<tr><td>公用事业</td><td class="mono">pt01801160</td><td class="num down">-3.01%</td><td class="num down">-3.40%</td></tr>
+<tr><td>食品饮料</td><td class="mono">pt01801120</td><td class="num down">-4.85%</td><td class="num up">+14.65%</td></tr>
+<tr><td>交通运输</td><td class="mono">pt01801170</td><td class="num down">-8.22%</td><td class="num up">+1.18%</td></tr>
+<tr><td>电子</td><td class="mono">pt01801080</td><td class="num down">-11.33%</td><td class="num down">-33.86%</td></tr>
+<tr><td>医药生物</td><td class="mono">pt01801150</td><td class="num down">-11.88%</td><td class="num down">-8.75%</td></tr>
+<tr><td>纺织服饰</td><td class="mono">pt01801130</td><td class="num down">-15.52%</td><td class="num down">-6.33%</td></tr>
+<tr><td>农林牧渔</td><td class="mono">pt01801010</td><td class="num down">-17.72%</td><td class="num down">-3.36%</td></tr>
+<tr><td>建筑材料</td><td class="mono">pt01801710</td><td class="num down">-18.03%</td><td class="num down">-26.84%</td></tr>
+<tr><td>机械设备</td><td class="mono">pt01801890</td><td class="num down">-19.68%</td><td class="num down">-20.63%</td></tr>
+<tr><td>基础化工</td><td class="mono">pt01801030</td><td class="num down">-21.20%</td><td class="num down">-18.76%</td></tr>
+<tr><td>非银金融</td><td class="mono">pt01801790</td><td class="num down">-21.74%</td><td class="num down">-5.50%</td></tr>
+<tr><td>建筑装饰</td><td class="mono">pt01801720</td><td class="num down">-22.44%</td><td class="num down">-14.40%</td></tr>
+<tr><td>环保</td><td class="mono">pt01801970</td><td class="num down">-22.93%</td><td class="num down">-20.16%</td></tr>
+<tr><td>计算机</td><td class="mono">pt01801750</td><td class="num down">-23.95%</td><td class="num down">-7.90%</td></tr>
+<tr><td>综合</td><td class="mono">pt01801230</td><td class="num down">-25.25%</td><td class="num down">-29.83%</td></tr>
+<tr><td>轻工制造</td><td class="mono">pt01801140</td><td class="num down">-25.99%</td><td class="num down">-14.30%</td></tr>
+<tr><td>社会服务</td><td class="mono">pt01801210</td><td class="num down">-26.38%</td><td class="num down">-13.39%</td></tr>
+<tr><td>传媒</td><td class="mono">pt01801760</td><td class="num down">-26.93%</td><td class="num down">-11.01%</td></tr>
+<tr><td>通信</td><td class="mono">pt01801770</td><td class="num down">-27.04%</td><td class="num down">-45.66%</td></tr>
+<tr><td>汽车</td><td class="mono">pt01801880</td><td class="num down">-27.74%</td><td class="num down">-8.47%</td></tr>
+<tr><td>有色金属</td><td class="mono">pt01801050</td><td class="num down">-29.17%</td><td class="num down">-22.52%</td></tr>
+<tr><td>钢铁</td><td class="mono">pt01801040</td><td class="num down">-30.92%</td><td class="num down">-13.25%</td></tr>
+<tr><td>国防军工</td><td class="mono">pt01801740</td><td class="num down">-31.03%</td><td class="num down">-17.66%</td></tr>
+<tr><td>美容护理</td><td class="mono">pt01801980</td><td class="num down">-31.23%</td><td class="num down">-13.45%</td></tr>
+<tr><td>房地产</td><td class="mono">pt01801180</td><td class="num down">-31.50%</td><td class="num down">-22.40%</td></tr>
+<tr><td>商贸零售</td><td class="mono">pt01801200</td><td class="num down">-36.02%</td><td class="num down">-12.16%</td></tr>
+<tr><td>电力设备</td><td class="mono">pt01801730</td><td class="num down">-36.07%</td><td class="num down">-22.97%</td></tr></tbody></table>
+  </div>
+  <p class="source" id="chartSource">来源：westock-data A股行情指标；年内口径 2026-01-05前收盘→2026-12-25收盘，近60日为截至2026-12-26区间；红涨绿跌。</p>
+</div>
+
+<h2>三、10大核心板块：行业介绍与100家代表公司官网</h2>
+<div class="nav"><a class="nav-pill" href="#sec-1">1.煤炭 <span class="up">+18.07%</span></a>
+<a class="nav-pill" href="#sec-2">2.银行 <span class="up">+7.40%</span></a>
+<a class="nav-pill" href="#sec-3">3.石油石化 <span class="down">-0.77%</span></a>
+<a class="nav-pill" href="#sec-4">4.公用事业 <span class="down">-3.01%</span></a>
+<a class="nav-pill" href="#sec-5">5.电子 <span class="down">-11.33%</span></a>
+<a class="nav-pill" href="#sec-6">6.通信 <span class="down">-27.04%</span></a>
+<a class="nav-pill" href="#sec-7">7.医药生物 <span class="down">-11.88%</span></a>
+<a class="nav-pill" href="#sec-8">8.食品饮料 <span class="down">-4.85%</span></a>
+<a class="nav-pill" href="#sec-9">9.电力设备 <span class="down">-36.07%</span></a>
+<a class="nav-pill" href="#sec-10">10.机械设备 <span class="down">-19.68%</span></a></div>
+<div class="toolbar">
+  <input id="search" type="search" placeholder="搜索公司名、股票代码、细分业务或板块，例如：宁德时代 / 601318 / 光模块">
+  <span class="hint" id="searchHint">共 10 个板块 · 100 家公司 · 点击官网在新标签页打开</span>
+</div>
+<section class="sector-block" id="sec-1" data-sector="煤炭"><div class="sector-head"><div class="sector-title"><span class="sector-idx">01</span> 煤炭 <span class="sector-code mono">pt01801950</span></div><div class="sector-ytd up">年内 +18.07%</div></div><div class="sector-intro"><strong>行业介绍：</strong>申万一级31个行业中2026年涨幅第一。产业链以煤炭开采为核心，向下延伸至电力、煤化工、铁路港口运输，形成煤电一体化与高股息现金牛模式。驱动来自动力煤价上行（秦皇岛港5500大卡动力煤平仓价2026-10-16报1028元/吨，同比+38.7%，来源：Wind/同花顺报道，需核实原文）与上半年上市煤企归母净利润同比+20.3%（2026H1，28家煤炭开采公司，来源：广发证券统计转引，需核实原文）。跟踪指标：港口煤价、长协价、产销量、分红比例、资本开支。</div><div class="co-table-wrap"><table class="co-table"><thead><tr><th style="width:40px">#</th><th style="width:120px">公司</th><th style="width:110px">代码</th><th>细分定位与主营</th><th style="width:240px">官方网站（点击打开）</th></tr></thead><tbody><tr class="company-row" data-search="中国神华 601088.sh 煤炭、电力、煤化工、铁路港口航运一体化 煤炭"><td class="num">1</td><td class="co-name">中国神华</td><td class="mono">601088.SH</td><td>煤炭、电力、煤化工、铁路港口航运一体化</td><td><a href="http://www.shenhuachina.com" target="_blank" rel="noopener noreferrer" class="site-link">www.shenhuachina.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="陕西煤业 601225.sh 动力煤开采洗选，优质资源储量居前 煤炭"><td class="num">2</td><td class="co-name">陕西煤业</td><td class="mono">601225.SH</td><td>动力煤开采洗选，优质资源储量居前</td><td><a href="http://www.shxcoal.com" target="_blank" rel="noopener noreferrer" class="site-link">www.shxcoal.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中煤能源 601898.sh 煤炭生产贸易、煤化工、煤矿装备 煤炭"><td class="num">3</td><td class="co-name">中煤能源</td><td class="mono">601898.SH</td><td>煤炭生产贸易、煤化工、煤矿装备</td><td><a href="http://www.chinacoalenergy.com" target="_blank" rel="noopener noreferrer" class="site-link">www.chinacoalenergy.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="兖矿能源 600188.sh 动力煤龙头，矿业+高端化工+新能源 煤炭"><td class="num">4</td><td class="co-name">兖矿能源</td><td class="mono">600188.SH</td><td>动力煤龙头，矿业+高端化工+新能源</td><td><a href="http://www.ykenergy.com" target="_blank" rel="noopener noreferrer" class="site-link">www.ykenergy.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="潞安环能 601699.sh 瘦煤、贫瘦煤、贫煤及喷吹煤 煤炭"><td class="num">5</td><td class="co-name">潞安环能</td><td class="mono">601699.SH</td><td>瘦煤、贫瘦煤、贫煤及喷吹煤</td><td><a href="http://www.luanhn.com" target="_blank" rel="noopener noreferrer" class="site-link">www.luanhn.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="淮北矿业 600985.sh 煤炭采选、煤化工、民爆器材 煤炭"><td class="num">6</td><td class="co-name">淮北矿业</td><td class="mono">600985.SH</td><td>煤炭采选、煤化工、民爆器材</td><td><a href="http://www.hbkykg.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.hbkykg.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="山西焦煤 000983.sz 炼焦煤生产洗选及发供电 煤炭"><td class="num">7</td><td class="co-name">山西焦煤</td><td class="mono">000983.SZ</td><td>炼焦煤生产洗选及发供电</td><td><a href="http://www.xsmd.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.xsmd.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="华阳股份 600348.sh 国内最大无烟煤上市企业，布局钠电新材料 煤炭"><td class="num">8</td><td class="co-name">华阳股份</td><td class="mono">600348.SH</td><td>国内最大无烟煤上市企业，布局钠电新材料</td><td><a href="https://yqmy.ymjt.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">yqmy.ymjt.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="平煤股份 601666.sh 煤炭开采、洗选加工与销售 煤炭"><td class="num">9</td><td class="co-name">平煤股份</td><td class="mono">601666.SH</td><td>煤炭开采、洗选加工与销售</td><td><a href="http://www.pmta.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.pmta.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="山煤国际 600546.sh 煤炭开采与煤炭贸易 煤炭"><td class="num">10</td><td class="co-name">山煤国际</td><td class="mono">600546.SH</td><td>煤炭开采与煤炭贸易</td><td><a href="http://www.smgjny.com" target="_blank" rel="noopener noreferrer" class="site-link">www.smgjny.com <span class="ext">↗</span></a></td></tr></tbody></table></div></section>
+<section class="sector-block" id="sec-2" data-sector="银行"><div class="sector-head"><div class="sector-title"><span class="sector-idx">02</span> 银行 <span class="sector-code mono">pt01801780</span></div><div class="sector-ytd up">年内 +7.40%</div></div><div class="sector-intro"><strong>行业介绍：</strong>2026年仅有的两个正收益申万一级行业之一，下半年红利资产核心。分为国有大型银行、全国性股份制银行、城商行与农商行四层，盈利驱动来自净息差、资产质量与分红稳定性。下半年申万银行指数累计上涨约20.9%（2026-07至11月，来源：同花顺/中信建投研报转引，需核实原文）；但中信建投提示银行综合拥挤度由6月末30.13分升至11月20日88.10分，中证银行股息率由7.26%回落至约4.50%（2026-12-03），属需要警惕的拥挤信号。跟踪指标：净息差、不良率、拨备覆盖率、分红率、险资持仓。</div><div class="co-table-wrap"><table class="co-table"><thead><tr><th style="width:40px">#</th><th style="width:120px">公司</th><th style="width:110px">代码</th><th>细分定位与主营</th><th style="width:240px">官方网站（点击打开）</th></tr></thead><tbody><tr class="company-row" data-search="工商银行 601398.sh 国有大型银行，资产与营收规模居首 银行"><td class="num">1</td><td class="co-name">工商银行</td><td class="mono">601398.SH</td><td>国有大型银行，资产与营收规模居首</td><td><a href="http://www.icbc.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.icbc.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="建设银行 601939.sh 国有大型银行，公司与零售银行业务 银行"><td class="num">2</td><td class="co-name">建设银行</td><td class="mono">601939.SH</td><td>国有大型银行，公司与零售银行业务</td><td><a href="http://www.ccb.com" target="_blank" rel="noopener noreferrer" class="site-link">www.ccb.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="农业银行 601288.sh 国有大型银行，县域金融特色 银行"><td class="num">3</td><td class="co-name">农业银行</td><td class="mono">601288.SH</td><td>国有大型银行，县域金融特色</td><td><a href="http://www.abchina.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.abchina.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中国银行 601988.sh 国有大型银行，全球化与跨境业务 银行"><td class="num">4</td><td class="co-name">中国银行</td><td class="mono">601988.SH</td><td>国有大型银行，全球化与跨境业务</td><td><a href="http://www.boc.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.boc.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="邮储银行 601658.sh 国有大型银行，零售与普惠网络 银行"><td class="num">5</td><td class="co-name">邮储银行</td><td class="mono">601658.SH</td><td>国有大型银行，零售与普惠网络</td><td><a href="http://www.psbc.com" target="_blank" rel="noopener noreferrer" class="site-link">www.psbc.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="交通银行 601328.sh 国有大型银行，综合金融与长三角布局 银行"><td class="num">6</td><td class="co-name">交通银行</td><td class="mono">601328.SH</td><td>国有大型银行，综合金融与长三角布局</td><td><a href="http://www.bankcomm.com" target="_blank" rel="noopener noreferrer" class="site-link">www.bankcomm.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="招商银行 600036.sh 股份制银行，零售银行与财富管理龙头 银行"><td class="num">7</td><td class="co-name">招商银行</td><td class="mono">600036.SH</td><td>股份制银行，零售银行与财富管理龙头</td><td><a href="http://www.cmbchina.com" target="_blank" rel="noopener noreferrer" class="site-link">www.cmbchina.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="兴业银行 601166.sh 股份制银行，同业与绿色金融 银行"><td class="num">8</td><td class="co-name">兴业银行</td><td class="mono">601166.SH</td><td>股份制银行，同业与绿色金融</td><td><a href="http://www.cib.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.cib.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中信银行 601998.sh 股份制银行，对公与零售综合业务 银行"><td class="num">9</td><td class="co-name">中信银行</td><td class="mono">601998.SH</td><td>股份制银行，对公与零售综合业务</td><td><a href="http://www.citicbank.com" target="_blank" rel="noopener noreferrer" class="site-link">www.citicbank.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="宁波银行 002142.sz 城商行代表，roe与利润增速居前 银行"><td class="num">10</td><td class="co-name">宁波银行</td><td class="mono">002142.SZ</td><td>城商行代表，ROE与利润增速居前</td><td><a href="http://www.nbcb.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.nbcb.com.cn <span class="ext">↗</span></a></td></tr></tbody></table></div></section>
+<section class="sector-block" id="sec-3" data-sector="石油石化"><div class="sector-head"><div class="sector-title"><span class="sector-idx">03</span> 石油石化 <span class="sector-code mono">pt01801960</span></div><div class="sector-ytd down">年内 -0.77%</div></div><div class="sector-intro"><strong>行业介绍：</strong>高股息央企与炼化周期并存的能源板块，分上游油气勘探开发、油服工程、中游炼化与下游销售三段。2026年表现相对抗跌，前三季度行业净利润同比增长32.9%（来源：westock-data检索归纳，需核实原文），三桶油合计总市值约4.48万亿元（2026-12-25）。上游盈利与国际油价正相关，中游炼化取决于裂解价差与化工品供需，油服取决于三桶油资本开支。跟踪指标：布伦特油价、资本开支、炼油毛利、化工品价差、天然气价格。</div><div class="co-table-wrap"><table class="co-table"><thead><tr><th style="width:40px">#</th><th style="width:120px">公司</th><th style="width:110px">代码</th><th>细分定位与主营</th><th style="width:240px">官方网站（点击打开）</th></tr></thead><tbody><tr class="company-row" data-search="中国石油 601857.sh 油气勘探开发、炼化销售一体化 石油石化"><td class="num">1</td><td class="co-name">中国石油</td><td class="mono">601857.SH</td><td>油气勘探开发、炼化销售一体化</td><td><a href="http://www.petrochina.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.petrochina.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中国海油 600938.sh 纯上游海上油气勘探开发 石油石化"><td class="num">2</td><td class="co-name">中国海油</td><td class="mono">600938.SH</td><td>纯上游海上油气勘探开发</td><td><a href="http://www.cnoocltd.com" target="_blank" rel="noopener noreferrer" class="site-link">www.cnoocltd.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中国石化 600028.sh 炼化销售一体化龙头 石油石化"><td class="num">3</td><td class="co-name">中国石化</td><td class="mono">600028.SH</td><td>炼化销售一体化龙头</td><td><a href="http://www.sinopec.com" target="_blank" rel="noopener noreferrer" class="site-link">www.sinopec.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="荣盛石化 002493.sz 民营炼化一体化 石油石化"><td class="num">4</td><td class="co-name">荣盛石化</td><td class="mono">002493.SZ</td><td>民营炼化一体化</td><td><a href="http://www.cnrspc.com" target="_blank" rel="noopener noreferrer" class="site-link">www.cnrspc.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="恒力石化 600346.sh 炼化—pta—涤纶全产业链 石油石化"><td class="num">5</td><td class="co-name">恒力石化</td><td class="mono">600346.SH</td><td>炼化—PTA—涤纶全产业链</td><td><a href="https://www.hengli.com/invest/hlsh" target="_blank" rel="noopener noreferrer" class="site-link">www.hengli.com/invest/hlsh <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="东方盛虹 000301.sz 炼化+新能源材料 石油石化"><td class="num">6</td><td class="co-name">东方盛虹</td><td class="mono">000301.SZ</td><td>炼化+新能源材料</td><td><a href="http://www.jsessh.com" target="_blank" rel="noopener noreferrer" class="site-link">www.jsessh.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中海油服 601808.sh 海上钻井、油田技术、船舶与物探服务 石油石化"><td class="num">7</td><td class="co-name">中海油服</td><td class="mono">601808.SH</td><td>海上钻井、油田技术、船舶与物探服务</td><td><a href="http://www.cosl.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.cosl.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="广汇能源 600256.sh lng、煤炭、煤化工 石油石化"><td class="num">8</td><td class="co-name">广汇能源</td><td class="mono">600256.SH</td><td>LNG、煤炭、煤化工</td><td><a href="http://www.xjguanghui.com" target="_blank" rel="noopener noreferrer" class="site-link">www.xjguanghui.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="桐昆股份 601233.sh 涤纶长丝与聚酯 石油石化"><td class="num">9</td><td class="co-name">桐昆股份</td><td class="mono">601233.SH</td><td>涤纶长丝与聚酯</td><td><a href="http://www.zjtkgf.com" target="_blank" rel="noopener noreferrer" class="site-link">www.zjtkgf.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="海油工程 600583.sh 海洋油气工程总承包 石油石化"><td class="num">10</td><td class="co-name">海油工程</td><td class="mono">600583.SH</td><td>海洋油气工程总承包</td><td><a href="https://www.cnoocengineering.com" target="_blank" rel="noopener noreferrer" class="site-link">www.cnoocengineering.com <span class="ext">↗</span></a></td></tr></tbody></table></div></section>
+<section class="sector-block" id="sec-4" data-sector="公用事业"><div class="sector-head"><div class="sector-title"><span class="sector-idx">04</span> 公用事业 <span class="sector-code mono">pt01801160</span></div><div class="sector-ytd down">年内 -3.01%</div></div><div class="sector-intro"><strong>行业介绍：</strong>涵盖水电、火电、核电、新能源发电与燃气，防御属性突出、现金流稳定，是低利率环境下中长期配置型资金的高股息底仓之一。内部结构显著分化：水电与核电现金流稳定，火电受煤价与电价影响，绿电受消纳与电价机制制约。2026年水电、火电相关分支在东财三级行业涨幅榜居前，而三峡能源等绿电标的年内承压（2026-12-25收盘）。跟踪指标：来水与发电量、上网电价、煤价、利用小时数、装机与资本开支、分红承诺。</div><div class="co-table-wrap"><table class="co-table"><thead><tr><th style="width:40px">#</th><th style="width:120px">公司</th><th style="width:110px">代码</th><th>细分定位与主营</th><th style="width:240px">官方网站（点击打开）</th></tr></thead><tbody><tr class="company-row" data-search="长江电力 600900.sh 大型水电运营龙头，六库联调 公用事业"><td class="num">1</td><td class="co-name">长江电力</td><td class="mono">600900.SH</td><td>大型水电运营龙头，六库联调</td><td><a href="https://www.cypc.com.cn/" target="_blank" rel="noopener noreferrer" class="site-link">www.cypc.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中国核电 601985.sh 核电项目投资、建设与运营 公用事业"><td class="num">2</td><td class="co-name">中国核电</td><td class="mono">601985.SH</td><td>核电项目投资、建设与运营</td><td><a href="http://www.cnnp.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.cnnp.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="三峡能源 600905.sh 风能、太阳能开发投资运营 公用事业"><td class="num">3</td><td class="co-name">三峡能源</td><td class="mono">600905.SH</td><td>风能、太阳能开发投资运营</td><td><a href="http://www.ctgne.com" target="_blank" rel="noopener noreferrer" class="site-link">www.ctgne.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="华能国际 600011.sh 火电为主，电力及热力销售 公用事业"><td class="num">4</td><td class="co-name">华能国际</td><td class="mono">600011.SH</td><td>火电为主，电力及热力销售</td><td><a href="http://www.hpi.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.hpi.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="大唐发电 601991.sh 以火力发电为主的发电业务 公用事业"><td class="num">5</td><td class="co-name">大唐发电</td><td class="mono">601991.SH</td><td>以火力发电为主的发电业务</td><td><a href="http://www.dtpower.com" target="_blank" rel="noopener noreferrer" class="site-link">www.dtpower.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="国投电力 600886.sh 水火并举，电力生产与供应 公用事业"><td class="num">6</td><td class="co-name">国投电力</td><td class="mono">600886.SH</td><td>水火并举，电力生产与供应</td><td><a href="http://www.sdicpower.com" target="_blank" rel="noopener noreferrer" class="site-link">www.sdicpower.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="国电电力 600795.sh 电力、热力生产及销售 公用事业"><td class="num">7</td><td class="co-name">国电电力</td><td class="mono">600795.SH</td><td>电力、热力生产及销售</td><td><a href="http://www.600795.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.600795.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="华电国际 600027.sh 燃煤燃气机组及可再生能源 公用事业"><td class="num">8</td><td class="co-name">华电国际</td><td class="mono">600027.SH</td><td>燃煤燃气机组及可再生能源</td><td><a href="http://www.hdpi.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.hdpi.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中国广核 003816.sz 核电站建设运营与电力销售 公用事业"><td class="num">9</td><td class="co-name">中国广核</td><td class="mono">003816.SZ</td><td>核电站建设运营与电力销售</td><td><a href="http://www.cgnp.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.cgnp.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="华能水电 600025.sh 水电项目开发、投资与运营 公用事业"><td class="num">10</td><td class="co-name">华能水电</td><td class="mono">600025.SH</td><td>水电项目开发、投资与运营</td><td><a href="http://www.hnlcj.cn/" target="_blank" rel="noopener noreferrer" class="site-link">www.hnlcj.cn <span class="ext">↗</span></a></td></tr></tbody></table></div></section>
+<section class="sector-block" id="sec-5" data-sector="电子"><div class="sector-head"><div class="sector-title"><span class="sector-idx">05</span> 电子 <span class="sector-code mono">pt01801080</span></div><div class="sector-ytd down">年内 -11.33%</div></div><div class="sector-intro"><strong>行业介绍：</strong>2026年上半年最强主线之一（截至6月30日年内+177.42%），下半年剧烈回撤（近60日-33.86%，截至12月26日），全年仍收跌。细分包括晶圆代工、存储、AI算力芯片、半导体设备材料、PCB、消费电子与面板；东财三级行业口径下半导体设备+34.37%居首（截至2026-12-24，市值超1000亿元样本）。年内翻倍股中电子行业数量最多（截至12月22日，证券时报）。这是产业趋势与筹码拥挤反复博弈的典型板块。跟踪指标：晶圆厂稼动率、存储价格、设备招标与国产化率、AI服务器出货、TMT成交占比。</div><div class="co-table-wrap"><table class="co-table"><thead><tr><th style="width:40px">#</th><th style="width:120px">公司</th><th style="width:110px">代码</th><th>细分定位与主营</th><th style="width:240px">官方网站（点击打开）</th></tr></thead><tbody><tr class="company-row" data-search="中芯国际 688981.sh 集成电路晶圆代工及配套服务 电子"><td class="num">1</td><td class="co-name">中芯国际</td><td class="mono">688981.SH</td><td>集成电路晶圆代工及配套服务</td><td><a href="https://www.smics.com/" target="_blank" rel="noopener noreferrer" class="site-link">www.smics.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="长鑫科技 688825.sh dram研发设计制造一体化，2026年7月上市 电子"><td class="num">2</td><td class="co-name">长鑫科技</td><td class="mono">688825.SH</td><td>DRAM研发设计制造一体化，2026年7月上市</td><td><a href="https://www.cxmt.com/" target="_blank" rel="noopener noreferrer" class="site-link">www.cxmt.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="工业富联 601138.sh 电子设备智能制造与ai服务器产业链 电子"><td class="num">3</td><td class="co-name">工业富联</td><td class="mono">601138.SH</td><td>电子设备智能制造与AI服务器产业链</td><td><a href="http://www.fii-foxconn.com" target="_blank" rel="noopener noreferrer" class="site-link">www.fii-foxconn.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="寒武纪 688256.sh 云、边缘、终端ai核心芯片 电子"><td class="num">4</td><td class="co-name">寒武纪</td><td class="mono">688256.SH</td><td>云、边缘、终端AI核心芯片</td><td><a href="http://www.cambricon.com" target="_blank" rel="noopener noreferrer" class="site-link">www.cambricon.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="海光信息 688041.sh 服务器高端cpu/dcu处理器 电子"><td class="num">5</td><td class="co-name">海光信息</td><td class="mono">688041.SH</td><td>服务器高端CPU/DCU处理器</td><td><a href="http://www.hygon.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.hygon.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="立讯精密 002475.sz 消费电子、通讯与数据中心精密制造 电子"><td class="num">6</td><td class="co-name">立讯精密</td><td class="mono">002475.SZ</td><td>消费电子、通讯与数据中心精密制造</td><td><a href="http://www.luxshare-ict.com" target="_blank" rel="noopener noreferrer" class="site-link">www.luxshare-ict.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="北方华创 002371.sz 半导体基础产品与装备 电子"><td class="num">7</td><td class="co-name">北方华创</td><td class="mono">002371.SZ</td><td>半导体基础产品与装备</td><td><a href="http://www.naura.com" target="_blank" rel="noopener noreferrer" class="site-link">www.naura.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="华虹宏力 688347.sh 特色工艺晶圆代工 电子"><td class="num">8</td><td class="co-name">华虹宏力</td><td class="mono">688347.SH</td><td>特色工艺晶圆代工</td><td><a href="http://www.huahonggrace.com" target="_blank" rel="noopener noreferrer" class="site-link">www.huahonggrace.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中微公司 688012.sh 高端半导体刻蚀等设备 电子"><td class="num">9</td><td class="co-name">中微公司</td><td class="mono">688012.SH</td><td>高端半导体刻蚀等设备</td><td><a href="http://www.amec-inc.com" target="_blank" rel="noopener noreferrer" class="site-link">www.amec-inc.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="澜起科技 688008.sh 内存接口与互连类芯片 电子"><td class="num">10</td><td class="co-name">澜起科技</td><td class="mono">688008.SH</td><td>内存接口与互连类芯片</td><td><a href="http://www.montage-tech.com/cn" target="_blank" rel="noopener noreferrer" class="site-link">www.montage-tech.com/cn <span class="ext">↗</span></a></td></tr></tbody></table></div></section>
+<section class="sector-block" id="sec-6" data-sector="通信"><div class="sector-head"><div class="sector-title"><span class="sector-idx">06</span> 通信 <span class="sector-code mono">pt01801770</span></div><div class="sector-ytd down">年内 -27.04%</div></div><div class="sector-intro"><strong>行业介绍：</strong>2026年上半年涨幅第一的申万一级行业（截至6月30日年内+209.69%），由AI算力驱动的光模块、光纤光缆、数据中心链领涨；下半年近60日回撤-45.66%（截至12月26日），波动幅度全市场居前。产业链分电信运营商（现金流与分红）、光模块光器件（海外AI资本开支映射）、通信设备与线缆海缆三类。概念口径下CPO近250日+17.44%，但近60日-37.17%（截至12月26日）。跟踪指标：北美云厂商资本开支、800G/1.6T光模块出货、运营商ARPU与算力投资、行业成交拥挤度。</div><div class="co-table-wrap"><table class="co-table"><thead><tr><th style="width:40px">#</th><th style="width:120px">公司</th><th style="width:110px">代码</th><th>细分定位与主营</th><th style="width:240px">官方网站（点击打开）</th></tr></thead><tbody><tr class="company-row" data-search="中国移动 600941.sh 电信运营商，个人/家庭/政企/dict 通信"><td class="num">1</td><td class="co-name">中国移动</td><td class="mono">600941.SH</td><td>电信运营商，个人/家庭/政企/DICT</td><td><a href="http://www.chinamobileltd.com" target="_blank" rel="noopener noreferrer" class="site-link">www.chinamobileltd.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中国电信 601728.sh 综合资讯服务与算力网络 通信"><td class="num">2</td><td class="co-name">中国电信</td><td class="mono">601728.SH</td><td>综合资讯服务与算力网络</td><td><a href="http://www.chinatelecom-h.com" target="_blank" rel="noopener noreferrer" class="site-link">www.chinatelecom-h.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中际旭创 300308.sz 100g至1.6t高速光模块 通信"><td class="num">3</td><td class="co-name">中际旭创</td><td class="mono">300308.SZ</td><td>100G至1.6T高速光模块</td><td><a href="http://www.zj-innolight.com" target="_blank" rel="noopener noreferrer" class="site-link">www.zj-innolight.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="新易盛 300502.sz 高速光模块研发生产 通信"><td class="num">4</td><td class="co-name">新易盛</td><td class="mono">300502.SZ</td><td>高速光模块研发生产</td><td><a href="http://www.eoptolink.com" target="_blank" rel="noopener noreferrer" class="site-link">www.eoptolink.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="长飞光纤 601869.sh 光纤预制棒、光纤光缆与数通产品 通信"><td class="num">5</td><td class="co-name">长飞光纤</td><td class="mono">601869.SH</td><td>光纤预制棒、光纤光缆与数通产品</td><td><a href="http://www.yofc.com" target="_blank" rel="noopener noreferrer" class="site-link">www.yofc.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="天孚通信 300394.sz 光无源器件高精密制造 通信"><td class="num">6</td><td class="co-name">天孚通信</td><td class="mono">300394.SZ</td><td>光无源器件高精密制造</td><td><a href="http://www.tfcsz.com" target="_blank" rel="noopener noreferrer" class="site-link">www.tfcsz.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中兴通讯 000063.sz 综合通信设备与解决方案 通信"><td class="num">7</td><td class="co-name">中兴通讯</td><td class="mono">000063.SZ</td><td>综合通信设备与解决方案</td><td><a href="http://www.zte.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.zte.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中国联通 600050.sh 连接、算力、服务与安全核心赛道 通信"><td class="num">8</td><td class="co-name">中国联通</td><td class="mono">600050.SH</td><td>连接、算力、服务与安全核心赛道</td><td><a href="http://www.chinaunicom-a.com" target="_blank" rel="noopener noreferrer" class="site-link">www.chinaunicom-a.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="亨通光电 600487.sh 通信网络、能源互联与海缆 通信"><td class="num">9</td><td class="co-name">亨通光电</td><td class="mono">600487.SH</td><td>通信网络、能源互联与海缆</td><td><a href="http://www.htgd.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.htgd.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="锐捷网络 301165.sz 网络设备、网络安全与云桌面 通信"><td class="num">10</td><td class="co-name">锐捷网络</td><td class="mono">301165.SZ</td><td>网络设备、网络安全与云桌面</td><td><a href="http://www.ruijie.com.cn/" target="_blank" rel="noopener noreferrer" class="site-link">www.ruijie.com.cn <span class="ext">↗</span></a></td></tr></tbody></table></div></section>
+<section class="sector-block" id="sec-7" data-sector="医药生物"><div class="sector-head"><div class="sector-title"><span class="sector-idx">07</span> 医药生物 <span class="sector-code mono">pt01801150</span></div><div class="sector-ytd down">年内 -11.88%</div></div><div class="sector-intro"><strong>行业介绍：</strong>2026年最终保留下来的两条正收益线之一在二级行业：医疗服务近250日+26.53%（截至12月26日），CRO概念近250日+2.01%，创新药BD交易放量带动订单回暖（东方财富Choice，2026-12-24）。细分覆盖创新药、CXO/CRDMO、医疗器械与影像、中药、连锁医疗服务、医药流通，各子赛道驱动逻辑完全不同，不宜按一个板块整体看待。跟踪指标：BD授权金额与首付款、临床管线进度、医保控费与集采、医疗设备招投标、门诊量与客单价。</div><div class="co-table-wrap"><table class="co-table"><thead><tr><th style="width:40px">#</th><th style="width:120px">公司</th><th style="width:110px">代码</th><th>细分定位与主营</th><th style="width:240px">官方网站（点击打开）</th></tr></thead><tbody><tr class="company-row" data-search="恒瑞医药 600276.sh 化学创新药与a+h双平台 医药生物"><td class="num">1</td><td class="co-name">恒瑞医药</td><td class="mono">600276.SH</td><td>化学创新药与A+H双平台</td><td><a href="https://www.hengrui.com" target="_blank" rel="noopener noreferrer" class="site-link">www.hengrui.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="药明康德 603259.sh 一体化端到端crdmo平台 医药生物"><td class="num">2</td><td class="co-name">药明康德</td><td class="mono">603259.SH</td><td>一体化端到端CRDMO平台</td><td><a href="http://www.wuxiapptec.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.wuxiapptec.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="迈瑞医疗 300760.sz 体外诊断、生命信息与影像器械 医药生物"><td class="num">3</td><td class="co-name">迈瑞医疗</td><td class="mono">300760.SZ</td><td>体外诊断、生命信息与影像器械</td><td><a href="http://www.mindray.com" target="_blank" rel="noopener noreferrer" class="site-link">www.mindray.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="联影医疗 688271.sh 高端医学影像与放疗设备 医药生物"><td class="num">4</td><td class="co-name">联影医疗</td><td class="mono">688271.SH</td><td>高端医学影像与放疗设备</td><td><a href="http://www.united-imaging.com/" target="_blank" rel="noopener noreferrer" class="site-link">www.united-imaging.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="云南白药 000538.sz 中药+大健康消费 医药生物"><td class="num">5</td><td class="co-name">云南白药</td><td class="mono">000538.SZ</td><td>中药+大健康消费</td><td><a href="http://www.yunnanbaiyao.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.yunnanbaiyao.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="片仔癀 600436.sh 独家中药品种与品牌壁垒 医药生物"><td class="num">6</td><td class="co-name">片仔癀</td><td class="mono">600436.SH</td><td>独家中药品种与品牌壁垒</td><td><a href="http://www.zzpzh.com" target="_blank" rel="noopener noreferrer" class="site-link">www.zzpzh.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="爱尔眼科 300015.sz 民营眼科连锁医疗服务 医药生物"><td class="num">7</td><td class="co-name">爱尔眼科</td><td class="mono">300015.SZ</td><td>民营眼科连锁医疗服务</td><td><a href="http://www.aierchina.com" target="_blank" rel="noopener noreferrer" class="site-link">www.aierchina.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="复星医药 600196.sh 制药、器械诊断与医疗服务综合 医药生物"><td class="num">8</td><td class="co-name">复星医药</td><td class="mono">600196.SH</td><td>制药、器械诊断与医疗服务综合</td><td><a href="http://www.fosunpharma.com" target="_blank" rel="noopener noreferrer" class="site-link">www.fosunpharma.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="上海医药 601607.sh 医药制造+全国化分销零售 医药生物"><td class="num">9</td><td class="co-name">上海医药</td><td class="mono">601607.SH</td><td>医药制造+全国化分销零售</td><td><a href="http://www.sphchina.com" target="_blank" rel="noopener noreferrer" class="site-link">www.sphchina.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="科伦药业 002422.sz 大输液与仿创药研发生产 医药生物"><td class="num">10</td><td class="co-name">科伦药业</td><td class="mono">002422.SZ</td><td>大输液与仿创药研发生产</td><td><a href="http://www.kelun.com" target="_blank" rel="noopener noreferrer" class="site-link">www.kelun.com <span class="ext">↗</span></a></td></tr></tbody></table></div></section>
+<section class="sector-block" id="sec-8" data-sector="食品饮料"><div class="sector-head"><div class="sector-title"><span class="sector-idx">08</span> 食品饮料 <span class="sector-code mono">pt01801120</span></div><div class="sector-ytd down">年内 -4.85%</div></div><div class="sector-intro"><strong>行业介绍：</strong>大消费核心板块，涵盖白酒、乳制品、调味品、肉制品、啤酒与软饮料。2026年前三季度调整较深，四季度出现底部修复：近60日+14.65%（截至12月26日），白酒二级行业近60日+20.77%、饮料乳品+13.89%。12月商务部部署消费扩容提质，工信部等五部门印发《乳制品产业提质升级指导意见》（2026-12-23报道，需核实原文）；大豆、包材、大麦等上游原料价格低位助益大众品毛利率修复。跟踪指标：白酒批价与库存、动销与宴席、原奶价格、餐饮景气、渠道费用率。</div><div class="co-table-wrap"><table class="co-table"><thead><tr><th style="width:40px">#</th><th style="width:120px">公司</th><th style="width:110px">代码</th><th>细分定位与主营</th><th style="width:240px">官方网站（点击打开）</th></tr></thead><tbody><tr class="company-row" data-search="贵州茅台 600519.sh 高端白酒龙头 食品饮料"><td class="num">1</td><td class="co-name">贵州茅台</td><td class="mono">600519.SH</td><td>高端白酒龙头</td><td><a href="http://www.moutaichina.com/" target="_blank" rel="noopener noreferrer" class="site-link">www.moutaichina.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="五粮液 000858.sz 浓香型白酒龙头 食品饮料"><td class="num">2</td><td class="co-name">五粮液</td><td class="mono">000858.SZ</td><td>浓香型白酒龙头</td><td><a href="http://www.wuliangye.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.wuliangye.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="伊利股份 600887.sh 乳制品与饮料加工 食品饮料"><td class="num">3</td><td class="co-name">伊利股份</td><td class="mono">600887.SH</td><td>乳制品与饮料加工</td><td><a href="http://www.yili.com" target="_blank" rel="noopener noreferrer" class="site-link">www.yili.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="海天味业 603288.sh 酱油、蚝油、调味酱龙头 食品饮料"><td class="num">4</td><td class="co-name">海天味业</td><td class="mono">603288.SH</td><td>酱油、蚝油、调味酱龙头</td><td><a href="https://www.haday.com" target="_blank" rel="noopener noreferrer" class="site-link">www.haday.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="山西汾酒 600809.sh 清香型白酒代表 食品饮料"><td class="num">5</td><td class="co-name">山西汾酒</td><td class="mono">600809.SH</td><td>清香型白酒代表</td><td><a href="https://www.fenjiu.com.cn/" target="_blank" rel="noopener noreferrer" class="site-link">www.fenjiu.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="泸州老窖 000568.sz 浓香型白酒，国窖1573 食品饮料"><td class="num">6</td><td class="co-name">泸州老窖</td><td class="mono">000568.SZ</td><td>浓香型白酒，国窖1573</td><td><a href="http://www.lzlj.com" target="_blank" rel="noopener noreferrer" class="site-link">www.lzlj.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="双汇发展 000895.sz 生猪屠宰与肉制品 食品饮料"><td class="num">7</td><td class="co-name">双汇发展</td><td class="mono">000895.SZ</td><td>生猪屠宰与肉制品</td><td><a href="http://www.shuanghui.net" target="_blank" rel="noopener noreferrer" class="site-link">www.shuanghui.net <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="东鹏饮料 605499.sh 能量饮料与多品类软饮 食品饮料"><td class="num">8</td><td class="co-name">东鹏饮料</td><td class="mono">605499.SH</td><td>能量饮料与多品类软饮</td><td><a href="https://www.szeastroc.com/" target="_blank" rel="noopener noreferrer" class="site-link">www.szeastroc.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="青岛啤酒 600600.sh 啤酒制造与销售 食品饮料"><td class="num">9</td><td class="co-name">青岛啤酒</td><td class="mono">600600.SH</td><td>啤酒制造与销售</td><td><a href="http://www.tsingtao.com.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.tsingtao.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="洋河股份 002304.sz 浓香型白酒与蓝色经典 食品饮料"><td class="num">10</td><td class="co-name">洋河股份</td><td class="mono">002304.SZ</td><td>浓香型白酒与蓝色经典</td><td><a href="http://www.chinayanghe.com" target="_blank" rel="noopener noreferrer" class="site-link">www.chinayanghe.com <span class="ext">↗</span></a></td></tr></tbody></table></div></section>
+<section class="sector-block" id="sec-9" data-sector="电力设备"><div class="sector-head"><div class="sector-title"><span class="sector-idx">09</span> 电力设备 <span class="sector-code mono">pt01801730</span></div><div class="sector-ytd down">年内 -36.07%</div></div><div class="sector-intro"><strong>行业介绍：</strong>2026年申万一级行业跌幅第一，处于上一轮新能源扩产后的产能出清阶段。东财三级行业口径下电动乘用车-50.84%、风电整机-47.38%、光伏电池组件-43.69%（截至2026-12-24，市值超1000亿元样本）。内部结构分电池储能、光伏风电、输变电一次设备、电网自动化二次设备；国电南瑞等电网侧标的相对抗跌，通威股份等光伏硅料环节TTM净利润承压。跟踪指标：电池排产与碳酸锂价、硅料/组件价格与库存、风光装机、电网投资与特高压招标、储能招标与利润率。</div><div class="co-table-wrap"><table class="co-table"><thead><tr><th style="width:40px">#</th><th style="width:120px">公司</th><th style="width:110px">代码</th><th>细分定位与主营</th><th style="width:240px">官方网站（点击打开）</th></tr></thead><tbody><tr class="company-row" data-search="宁德时代 300750.sz 动力与储能电池全球龙头 电力设备"><td class="num">1</td><td class="co-name">宁德时代</td><td class="mono">300750.SZ</td><td>动力与储能电池全球龙头</td><td><a href="http://www.catl.com" target="_blank" rel="noopener noreferrer" class="site-link">www.catl.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="上海电气 601727.sh 新能源环保、高效清洁能源与工业装备 电力设备"><td class="num">2</td><td class="co-name">上海电气</td><td class="mono">601727.SH</td><td>新能源环保、高效清洁能源与工业装备</td><td><a href="http://www.shanghai-electric.com" target="_blank" rel="noopener noreferrer" class="site-link">www.shanghai-electric.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="特变电工 600089.sh 输变电、新能源与能源业务 电力设备"><td class="num">3</td><td class="co-name">特变电工</td><td class="mono">600089.SH</td><td>输变电、新能源与能源业务</td><td><a href="http://www.tbea.com" target="_blank" rel="noopener noreferrer" class="site-link">www.tbea.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="亿纬锂能 300014.sz 消费、动力与储能电池 电力设备"><td class="num">4</td><td class="co-name">亿纬锂能</td><td class="mono">300014.SZ</td><td>消费、动力与储能电池</td><td><a href="http://www.evebattery.com" target="_blank" rel="noopener noreferrer" class="site-link">www.evebattery.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="东方电气 600875.sh 火水风核气发电设备与电站成套 电力设备"><td class="num">5</td><td class="co-name">东方电气</td><td class="mono">600875.SH</td><td>火水风核气发电设备与电站成套</td><td><a href="http://www.dec-ltd.cn/" target="_blank" rel="noopener noreferrer" class="site-link">www.dec-ltd.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="金风科技 002202.sz 风机制造、风电服务与风场开发 电力设备"><td class="num">6</td><td class="co-name">金风科技</td><td class="mono">002202.SZ</td><td>风机制造、风电服务与风场开发</td><td><a href="http://www.goldwind.com" target="_blank" rel="noopener noreferrer" class="site-link">www.goldwind.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="阳光电源 300274.sz 光伏逆变、储能与新能源电源设备 电力设备"><td class="num">7</td><td class="co-name">阳光电源</td><td class="mono">300274.SZ</td><td>光伏逆变、储能与新能源电源设备</td><td><a href="http://www.sungrowpower.com" target="_blank" rel="noopener noreferrer" class="site-link">www.sungrowpower.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="国电南瑞 600406.sh 电网自动化、继保与柔性输电 电力设备"><td class="num">8</td><td class="co-name">国电南瑞</td><td class="mono">600406.SH</td><td>电网自动化、继保与柔性输电</td><td><a href="http://www.naritech.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.naritech.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="正泰电器 601877.sh 低压电器与光伏电站业务 电力设备"><td class="num">9</td><td class="co-name">正泰电器</td><td class="mono">601877.SH</td><td>低压电器与光伏电站业务</td><td><a href="http://www.chint.net" target="_blank" rel="noopener noreferrer" class="site-link">www.chint.net <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="隆基绿能 601012.sh 单晶硅片、电池与组件 电力设备"><td class="num">10</td><td class="co-name">隆基绿能</td><td class="mono">601012.SH</td><td>单晶硅片、电池与组件</td><td><a href="http://www.longi.com" target="_blank" rel="noopener noreferrer" class="site-link">www.longi.com <span class="ext">↗</span></a></td></tr></tbody></table></div></section>
+<section class="sector-block" id="sec-10" data-sector="机械设备"><div class="sector-head"><div class="sector-title"><span class="sector-idx">10</span> 机械设备 <span class="sector-code mono">pt01801890</span></div><div class="sector-ytd down">年内 -19.68%</div></div><div class="sector-intro"><strong>行业介绍：</strong>通用设备、专用设备、工程机械、自动化设备与轨交装备的集合，是制造业升级与出海链条的重要观测窗口。2026年上半年曾上涨63.10%（截至6月30日），下半年随成长风格回撤，全年收跌但机器人与自动化细分仍有结构性表现（空心杯电机概念近60日+15.88%，截至12月26日）。选股需区分内需周期（工程机械反馈基建与地产）、外需出海（海外收入占比）、技术升级（工业机器人、减速器、液压件国产替代）。跟踪指标：挖掘机销量与开工小时、制造业PMI与设备投资、机床订单、机器人出货、海外营收占比与汇率。</div><div class="co-table-wrap"><table class="co-table"><thead><tr><th style="width:40px">#</th><th style="width:120px">公司</th><th style="width:110px">代码</th><th>细分定位与主营</th><th style="width:240px">官方网站（点击打开）</th></tr></thead><tbody><tr class="company-row" data-search="三一重工 600031.sh 工程机械研发制造与服务 机械设备"><td class="num">1</td><td class="co-name">三一重工</td><td class="mono">600031.SH</td><td>工程机械研发制造与服务</td><td><a href="http://www.sany.com.cn/" target="_blank" rel="noopener noreferrer" class="site-link">www.sany.com.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="徐工机械 000425.sz 起重、铲运、压实等全系列工程机械 机械设备"><td class="num">2</td><td class="co-name">徐工机械</td><td class="mono">000425.SZ</td><td>起重、铲运、压实等全系列工程机械</td><td><a href="https://www.xcmg.com" target="_blank" rel="noopener noreferrer" class="site-link">www.xcmg.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中联重科 000157.sz 工程机械与农业机械 机械设备"><td class="num">3</td><td class="co-name">中联重科</td><td class="mono">000157.SZ</td><td>工程机械与农业机械</td><td><a href="http://www.zoomlion.com/" target="_blank" rel="noopener noreferrer" class="site-link">www.zoomlion.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="柳工 000528.sz 工程机械及关键零部件 机械设备"><td class="num">4</td><td class="co-name">柳工</td><td class="mono">000528.SZ</td><td>工程机械及关键零部件</td><td><a href="http://www.liugong.com" target="_blank" rel="noopener noreferrer" class="site-link">www.liugong.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中集集团 000039.sz 集装箱、海工装备与物流装备 机械设备"><td class="num">5</td><td class="co-name">中集集团</td><td class="mono">000039.SZ</td><td>集装箱、海工装备与物流装备</td><td><a href="http://www.cimc.com" target="_blank" rel="noopener noreferrer" class="site-link">www.cimc.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="汇川技术 300124.sz 工业自动化核心部件与工业机器人 机械设备"><td class="num">6</td><td class="co-name">汇川技术</td><td class="mono">300124.SZ</td><td>工业自动化核心部件与工业机器人</td><td><a href="http://www.inovance.com" target="_blank" rel="noopener noreferrer" class="site-link">www.inovance.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="振华重工 600320.sh 港口装卸系统与海上重型装备 机械设备"><td class="num">7</td><td class="co-name">振华重工</td><td class="mono">600320.SH</td><td>港口装卸系统与海上重型装备</td><td><a href="http://www.zpmc.com" target="_blank" rel="noopener noreferrer" class="site-link">www.zpmc.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="中国通号 688009.sh 轨道交通通信信号控制系统 机械设备"><td class="num">8</td><td class="co-name">中国通号</td><td class="mono">688009.SH</td><td>轨道交通通信信号控制系统</td><td><a href="http://www.crsc.cn" target="_blank" rel="noopener noreferrer" class="site-link">www.crsc.cn <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="安徽合力 600761.sh 工业车辆叉车与智慧物流 机械设备"><td class="num">9</td><td class="co-name">安徽合力</td><td class="mono">600761.SH</td><td>工业车辆叉车与智慧物流</td><td><a href="http://www.helichina.com" target="_blank" rel="noopener noreferrer" class="site-link">www.helichina.com <span class="ext">↗</span></a></td></tr>
+<tr class="company-row" data-search="恒立液压 601100.sh 高压油缸与液压精密件 机械设备"><td class="num">10</td><td class="co-name">恒立液压</td><td class="mono">601100.SH</td><td>高压油缸与液压精密件</td><td><a href="http://www.henglihydraulic.com" target="_blank" rel="noopener noreferrer" class="site-link">www.henglihydraulic.com <span class="ext">↗</span></a></td></tr></tbody></table></div></section>
+<div class="empty" id="emptyState">没有匹配的公司，请更换关键词。</div>
+
+<h2>四、行业分析与深度调研怎么做（六步法）</h2>
+<div class="steps">
+  <div class="step"><span class="n">1</span><h3>定边界与口径</h3><ul><li>选定分类标准（申万/中信/东财），不同口径涨跌幅不可混用</li><li>写清产业链包含哪些环节、谁是真主业、谁只是概念映射</li></ul></div>
+  <div class="step"><span class="n">2</span><h3>拆产业链找卡点</h3><ul><li>上游资源/原材料 → 中游制造/平台 → 下游应用/客户</li><li>识别最受益、利润弹性最大、龙头溢价最强的环节；忌「全链条受益」</li><li>标的分层：核心龙头／容量中军／高弹性小票／观察性映射</li></ul></div>
+  <div class="step"><span class="n">3</span><h3>建高频指标库</h3><ul><li>量：产量、销量、出货、开工小时、订单与合同负债</li><li>价：产品价格、长协价、批价、ASP、价差（裂解/加工费）</li><li>库存与产能：社会库存、产能利用率、资本开支节奏</li><li>政策催化：招投标、集采、补贴、海外资本开支指引</li></ul></div>
+  <div class="step"><span class="n">4</span><h3>横向比位置与拥挤度</h3><ul><li>比核心逻辑、交易位置（预热/启动/主升/拥挤/退潮）、催化强度、资金偏好</li><li>估值历史分位 + 行业成交占比 + 机构超配比例</li><li>必须给排序并写明量化依据，追踪还是等待</li></ul></div>
+  <div class="step"><span class="n">5</span><h3>下沉核验公司</h3><ul><li>年报主营业务与收入结构、境内外占比，区分集团与上市主体</li><li>归母净利润同比/环比、毛利率、经营现金流/净利润、周转与分红</li><li>市占率、成本曲线、客户结构、研发管线、管理层资本配置</li></ul></div>
+  <div class="step"><span class="n">6</span><h3>反面验证与风险清单</h3><ul><li>主动找反证：需求假设不成立的后果、上游涨价是否挤压下游</li><li>识别伪受益：名义相关但收入占比小、兑现周期过长</li><li>给条件化观察清单，避免用后视镜推断下一个热点</li></ul></div>
+</div>
+<div class="card" style="margin-top:12px">
+  <h3>常用一手数据源</h3>
+  <p style="margin:0;font-size:13px;color:#334155">公司层：巨潮资讯网（www.cninfo.com.cn）、上交所（www.sse.com.cn）、深交所（www.szse.cn）、公司官网投资者关系栏目、年报/季报/业绩说明会。行业与宏观：国家统计局、工信部、能源局、行业协会、Wind/Choice/iFinD、券商深度研报（非一手来源，需核实原文）。交易与估值：交易所行情、中证指数官网权重与估值、基金季报、北向/两融/龙虎榜。</p>
+</div>
+<div class="warn"><b>常见坑点：</b>①混用申万/中信/东财口径比较涨跌幅；②把一日脉冲当主线；③把「指数没跌」等同于「市场健康」；④用后视镜轮动预测下一个板块；⑤把集团官网当成上市公司官网；⑥只看估值分位不看盈利趋势与拥挤度。</div>
+
+<div class="disclaimer"><b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</div>
+</div>
+
+<script>
+var SW1 = [["煤炭", "pt01801950", "+18.07%", "-2.87%"], ["银行", "pt01801780", "+7.40%", "+8.51%"], ["石油石化", "pt01801960", "-0.77%", "-4.47%"], ["家用电器", "pt01801110", "-2.51%", "+5.82%"], ["公用事业", "pt01801160", "-3.01%", "-3.40%"], ["食品饮料", "pt01801120", "-4.85%", "+14.65%"], ["交通运输", "pt01801170", "-8.22%", "+1.18%"], ["电子", "pt01801080", "-11.33%", "-33.86%"], ["医药生物", "pt01801150", "-11.88%", "-8.75%"], ["纺织服饰", "pt01801130", "-15.52%", "-6.33%"], ["农林牧渔", "pt01801010", "-17.72%", "-3.36%"], ["建筑材料", "pt01801710", "-18.03%", "-26.84%"], ["机械设备", "pt01801890", "-19.68%", "-20.63%"], ["基础化工", "pt01801030", "-21.20%", "-18.76%"], ["非银金融", "pt01801790", "-21.74%", "-5.50%"], ["建筑装饰", "pt01801720", "-22.44%", "-14.40%"], ["环保", "pt01801970", "-22.93%", "-20.16%"], ["计算机", "pt01801750", "-23.95%", "-7.90%"], ["综合", "pt01801230", "-25.25%", "-29.83%"], ["轻工制造", "pt01801140", "-25.99%", "-14.30%"], ["社会服务", "pt01801210", "-26.38%", "-13.39%"], ["传媒", "pt01801760", "-26.93%", "-11.01%"], ["通信", "pt01801770", "-27.04%", "-45.66%"], ["汽车", "pt01801880", "-27.74%", "-8.47%"], ["有色金属", "pt01801050", "-29.17%", "-22.52%"], ["钢铁", "pt01801040", "-30.92%", "-13.25%"], ["国防军工", "pt01801740", "-31.03%", "-17.66%"], ["美容护理", "pt01801980", "-31.23%", "-13.45%"], ["房地产", "pt01801180", "-31.50%", "-22.40%"], ["商贸零售", "pt01801200", "-36.02%", "-12.16%"], ["电力设备", "pt01801730", "-36.07%", "-22.97%"]];
+var mode = 'ytd';
+var chart = null;
+
+function getRows(m){
+  var idx = (m === 'ytd') ? 2 : 3;
+  return SW1.map(function(r){ return {name:r[0], code:r[1], val:parseFloat(r[idx])}; })
+            .sort(function(a,b){ return a.val - b.val; });
+}
+
+function renderChart(m){
+  var rows = getRows(m);
+  var data = rows.map(function(r){
+    return { value: r.val, itemStyle: { color: r.val >= 0 ? '#c62828' : '#2e7d32' } };
+  });
+  if (chart && !chart.isDisposed()) {
+    chart.setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: '{b}: {c}%' },
+      grid: { left: 108, right: 66, top: 12, bottom: 30 },
+      xAxis: { type: 'value', axisLabel: { formatter: '{value}%' }, splitLine: { lineStyle: { color: '#e8ecf1' } } },
+      yAxis: { type: 'category', data: rows.map(function(r){ return r.name; }), axisLabel: { fontSize: 12, color: '#334155' } },
+      series: [{
+        name: '涨跌幅', type: 'bar', data: data, barMaxWidth: 17,
+        label: { show: true, position: 'right', formatter: '{c}%', fontSize: 11, color: '#475569' }
+      }]
+    }, true);
+  }
+}
+
+function setMode(m){
+  mode = m;
+  document.getElementById('btnYtd').classList.toggle('active', m === 'ytd');
+  document.getElementById('btn60').classList.toggle('active', m === '60');
+  renderChart(m);
+  document.getElementById('chartSource').textContent = (m === 'ytd')
+    ? '来源：westock-data A股行情指标；年内口径 2026-01-05前收盘→2026-12-25收盘；红涨绿跌。'
+    : '来源：westock-data A股行情指标；近60日为截至2026-12-26区间涨跌幅；红涨绿跌。';
+}
+
+function setView(v){
+  var isChart = (v === 'chart' && typeof echarts !== 'undefined');
+  document.getElementById('btnChart').classList.toggle('active', isChart);
+  document.getElementById('btnTable').classList.toggle('active', !isChart);
+  document.getElementById('sw1Chart').style.display = isChart ? 'block' : 'none';
+  document.getElementById('sw1TableWrap').style.display = isChart ? 'none' : 'block';
+  if (isChart) {
+    renderChart(mode);
+  } else if (v === 'chart') {
+    document.getElementById('chartSource').textContent = '图表库未能加载，已自动显示表格视图，可查看全部精确数值。';
+  }
+}
+
+document.getElementById('btnYtd').addEventListener('click', function(){ setMode('ytd'); });
+document.getElementById('btn60').addEventListener('click', function(){ setMode('60'); });
+document.getElementById('btnChart').addEventListener('click', function(){ setView('chart'); });
+document.getElementById('btnTable').addEventListener('click', function(){ setView('table'); });
+
+function initChart(){
+  if (typeof echarts === 'undefined') { setView('table'); return; }
+  chart = echarts.init(document.getElementById('sw1Chart'));
+  setMode('ytd');
+  setView('chart');
+  window.addEventListener('resize', function(){ chart.resize(); });
+}
+var ecScript = document.createElement('script');
+ecScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
+ecScript.onload = initChart;
+ecScript.onerror = function(){ setView('table'); };
+document.head.appendChild(ecScript);
+
+document.getElementById('search').addEventListener('input', function(e){
+  var q = e.target.value.trim().toLowerCase();
+  var visibleRows = 0, visibleBlocks = 0;
+  var blocks = document.querySelectorAll('.sector-block');
+  for (var i = 0; i < blocks.length; i++) {
+    var rows = blocks[i].querySelectorAll('.company-row');
+    var blockHit = q !== '' && (blocks[i].getAttribute('data-sector') || '').toLowerCase().indexOf(q) >= 0;
+    var inBlock = 0;
+    for (var j = 0; j < rows.length; j++) {
+      var hit = q === '' || blockHit || (rows[j].getAttribute('data-search') || '').indexOf(q) >= 0;
+      rows[j].style.display = hit ? '' : 'none';
+      if (hit) { inBlock++; visibleRows++; }
+    }
+    blocks[i].style.display = inBlock > 0 ? '' : 'none';
+    if (inBlock > 0) { visibleBlocks++; }
+  }
+  document.getElementById('emptyState').style.display = (q !== '' && visibleRows === 0) ? 'block' : 'none';
+  document.getElementById('searchHint').textContent = '匹配 ' + visibleBlocks + ' 个板块 · ' + visibleRows + ' 家公司';
+});
+</script>
+</body>
+</html>
