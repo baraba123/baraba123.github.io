@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sp-mode="scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 股长线基本面研究：免费网站工具箱（附官网链接）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.2.8/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.3.0/chinese-simplified-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.8/500.css">
+<style>
+:root {
+  --accent: #0075de;
+  --accent2: #0b5db8;
+  --accent3: #3b8fe8;
+  --bg: #f6f5f4;
+  --bg-elevated: #ffffff;
+  --panel: #ffffff;
+  --panel-alt: #f2f5f9;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text: rgba(0, 0, 0, 0.95);
+  --text-secondary: rgba(0, 0, 0, 0.55);
+  --text-tertiary: rgba(0, 0, 0, 0.35);
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  --shadow-1: rgba(0, 0, 0, 0.04) 0px 4px 18px,
+              rgba(0, 0, 0, 0.027) 0px 2px 8px,
+              rgba(0, 0, 0, 0.02) 0px 0.8px 3px;
+  --shadow-2: rgba(50, 50, 93, 0.16) 0px 24px 40px -28px,
+              rgba(0, 0, 0, 0.08) 0px 12px 24px -14px;
+  --font-heading: "Plus Jakarta Sans", "Noto Serif SC", "Songti SC", serif;
+  --font-body: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Segoe UI, sans-serif;
+  --font-mono: "Geist Mono", SFMono-Regular, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { color: var(--accent); text-decoration: underline; }
+a:active { opacity: 0.72; }
+strong { font-weight: 700; color: var(--text); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Blog back navigation */
+.backnav {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--border);
+}
+.backnav-inner {
+  max-width: 1120px; margin: 0 auto; padding: 10px 24px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13px; color: var(--text-tertiary);
+}
+.backlink {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--accent2); font-weight: 600; padding: 6px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius-full);
+  background: var(--panel);
+}
+.backlink:hover { border-color: var(--accent); text-decoration: none; }
+.backsep { color: var(--border-strong); }
+
+/* Top navigation */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; gap: 24px; min-height: 56px;
+}
+.brand {
+  font-family: var(--font-heading); font-weight: 700; font-size: 14px;
+  letter-spacing: -0.01em; color: var(--text); white-space: nowrap;
+  display: flex; align-items: center; gap: 8px;
+}
+.brand-mark {
+  width: 8px; height: 8px; border-radius: 2px; background: var(--accent);
+  display: inline-block; flex: none;
+}
+.nav-links {
+  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  font-size: 13px; color: var(--text-secondary); white-space: nowrap;
+  border-radius: var(--radius-sm); transition: color .2s ease, background .2s ease;
+}
+.nav-links a:hover { color: var(--accent); background: var(--panel-alt); text-decoration: none; }
+
+/* Asymmetric Hero */
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 70% at 88% 10%, rgba(0, 117, 222, 0.09), transparent),
+    linear-gradient(180deg, #ffffff 0%, #f6f5f4 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 0 64px;
+}
+.hero::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent3) 45%, transparent 100%);
+}
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 48px; align-items: center;
+}
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em;
+  color: var(--accent2); background: rgba(0, 117, 222, 0.07);
+  border: 1px solid rgba(0, 117, 222, 0.16);
+  padding: 4px 12px; border-radius: var(--radius-full); margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4.6vw, 56px);
+  font-weight: 700; line-height: 1.12; letter-spacing: -0.03em;
+  margin: 0 0 24px; color: var(--text);
+}
+.hero-lead {
+  font-size: clamp(15px, 1.6vw, 18px); line-height: 1.8;
+  color: var(--text-secondary); max-width: 60ch; margin: 0;
+}
+.hero-meta {
+  margin: 32px 0 0; padding: 16px 20px;
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow-1);
+  font-size: 13px; color: var(--text-secondary);
+}
+.hero-meta p { margin: 0; }
+.hero-meta p + p { margin-top: 8px; }
+.hero-meta strong { color: var(--text); }
+.index-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-2);
+}
+.index-card-title {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-tertiary); margin: 0 0 16px;
+}
+.index-list { list-style: none; margin: 0; padding: 0; }
+.index-list li { margin: 0; }
+.index-list a {
+  display: flex; align-items: center; gap: 12px; min-height: 44px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  color: var(--text); font-size: 14px; font-weight: 600;
+  transition: color .2s ease, padding-left .2s ease;
+}
+.index-list li:last-child a { border-bottom: none; }
+.index-list a:hover { color: var(--accent); padding-left: 4px; text-decoration: none; }
+.index-num {
+  font-family: var(--font-mono); font-size: 12px; color: var(--accent);
+  min-width: 24px; font-weight: 500;
+}
+.index-sub { color: var(--text-tertiary); font-weight: 400; font-size: 12px; margin-left: auto; }
+
+/* Toolbar */
+.toolbar {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin: 48px 0 0; padding: 16px 20px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-1);
+}
+.search-label {
+  font-size: 13px; font-weight: 600; color: var(--text-secondary); white-space: nowrap;
+}
+.search-input {
+  flex: 1 1 240px; min-height: 44px; padding: 0 16px;
+  font-family: inherit; font-size: 14px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border-strong);
+  border-radius: var(--radius); outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.search-input::placeholder { color: var(--text-tertiary); }
+.search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 117, 222, 0.12); }
+.result-count {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-tertiary);
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+
+/* Sections */
+.section { padding: 64px 0 0; }
+.section:nth-of-type(even) { background: transparent; }
+.section-head {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px;
+  align-items: start; margin-bottom: 32px;
+}
+.section-num {
+  font-family: var(--font-mono); font-size: 32px; font-weight: 500;
+  line-height: 1.1; color: var(--accent); letter-spacing: -0.04em;
+  padding-top: 2px; font-variant-numeric: tabular-nums;
+}
+.section-head h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3vw, 32px); font-weight: 700;
+  line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 8px; color: var(--text);
+}
+.section-head .analogy {
+  display: inline-block; font-size: 12px; font-family: var(--font-mono);
+  color: var(--accent2); background: rgba(0, 117, 222, 0.07);
+  padding: 2px 8px; border-radius: var(--radius-sm); margin-left: 8px;
+  vertical-align: middle; font-weight: 500;
+}
+.section-desc {
+  margin: 0; font-size: 15px; color: var(--text-secondary); max-width: 72ch;
+}
+
+/* Tool cards — 2-column, no 3 equal columns */
+.tool-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+}
+.tool-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-1);
+  display: flex; flex-direction: column; gap: 12px;
+  transition: transform .25s cubic-bezier(0.2, 0, 0, 1), box-shadow .25s ease, border-color .25s ease;
+}
+.tool-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 117, 222, 0.28);
+  box-shadow: var(--shadow-2);
+}
+.tool-card.is-featured {
+  border-color: rgba(0, 117, 222, 0.25);
+  background: linear-gradient(135deg, #ffffff 0%, #f2f7fd 100%);
+}
+.tool-card[hidden] { display: none; }
+.tool-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tool-name {
+  font-family: var(--font-heading); font-size: 19px; font-weight: 700;
+  line-height: 1.3; letter-spacing: -0.01em; margin: 0; color: var(--text);
+}
+.tool-tag {
+  font-size: 11px; font-weight: 600; color: var(--accent2);
+  background: rgba(0, 117, 222, 0.08); padding: 2px 8px;
+  border-radius: var(--radius-full); letter-spacing: 0.02em;
+}
+.tool-desc {
+  margin: 0; font-size: 14px; line-height: 1.75;
+  color: var(--text-secondary); flex: 1;
+}
+.tool-desc strong { color: var(--text); }
+.tool-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  width: fit-content; max-width: 100%;
+  font-family: var(--font-mono); font-size: 12px; color: var(--accent2);
+  border-top: 1px solid var(--border); padding-top: 12px;
+  overflow-wrap: anywhere;
+}
+.tool-link::after { content: "↗"; font-family: var(--font-body); font-size: 14px; }
+.tool-link:hover { color: var(--accent); }
+
+/* Workflow timeline */
+.workflow {
+  position: relative; margin: 0; padding: 0; list-style: none;
+  border-left: 2px solid transparent;
+}
+.step {
+  position: relative; display: grid;
+  grid-template-columns: 56px minmax(0, 1fr); gap: 24px;
+  padding-bottom: 24px;
+}
+.step:not(:last-child)::before {
+  content: ""; position: absolute; left: 23px; top: 48px; bottom: 0; width: 2px;
+  background: linear-gradient(180deg, var(--accent) 0%, rgba(0, 117, 222, 0.12) 100%);
+}
+.step-node {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 16px; font-weight: 500;
+  color: #ffffff; background: var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 117, 222, 0.24);
+}
+.step-body {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-1);
+}
+.step-title {
+  font-family: var(--font-heading); font-size: 18px; font-weight: 700;
+  margin: 0 0 8px; color: var(--text);
+}
+.step-text { margin: 0; font-size: 14px; color: var(--text-secondary); line-height: 1.8; }
+.step-text strong { color: var(--text); }
+.step-links {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+}
+.step-links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  font-family: var(--font-mono); font-size: 12px; color: var(--accent2);
+  background: var(--panel-alt); border: 1px solid rgba(0, 117, 222, 0.14);
+  border-radius: var(--radius); transition: background .2s ease, transform .15s ease;
+}
+.step-links a:hover { background: rgba(0, 117, 222, 0.1); text-decoration: none; transform: translateY(-1px); }
+.step-links a:active { transform: scale(0.97); }
+
+/* Tips quote block */
+.tips {
+  margin: 32px 0 0; padding: 24px 32px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  box-shadow: var(--shadow-1);
+}
+.tips ul { list-style: none; margin: 0; padding: 0; }
+.tips li {
+  position: relative; padding-left: 24px; margin: 0;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.8;
+}
+.tips li + li { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.tips li::before {
+  content: ""; position: absolute; left: 0; top: 11px;
+  width: 8px; height: 8px; border-radius: 2px; background: var(--accent3);
+}
+.tips strong { color: var(--text); }
+
+.empty-state {
+  display: none; text-align: center; padding: 48px 24px;
+  color: var(--text-secondary); font-size: 14px;
+}
+.empty-state.show { display: block; }
+footer {
+  margin-top: 72px; padding: 32px 0 48px;
+  border-top: 1px solid var(--border);
+  color: var(--text-tertiary); font-size: 12px; text-align: center;
+}
+
+/* Reveal & motion */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s cubic-bezier(0.16, 1, 0.3, 1), transform .6s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero { padding: 48px 0 40px; }
+  .tool-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap, .topbar-inner { padding: 0 16px; }
+  .backnav-inner { padding: 10px 16px; }
+  .hero-grid, .section-head, .step { grid-template-columns: 1fr; gap: 16px; }
+  .section { padding-top: 48px; }
+  .section-head { margin-bottom: 24px; }
+  .tool-card, .step-body, .tips { padding: 16px; }
+  .step:not(:last-child)::before { display: none; }
+  .tips { padding-left: 20px; }
+  .tool-grid { grid-template-columns: 1fr; gap: 12px; }
+  .nav-links a { padding: 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .tool-card, .step-links a { transition: none; }
+}
+</style>
+</head>
+<body>
+<nav class="backnav" aria-label="博客导航">
+  <div class="backnav-inner">
+    <a class="backlink" href="./">← 返回博客</a>
+    <span class="backsep">/</span>
+    <span>学习 · A股基本面研究</span>
+  </div>
+</nav>
+<nav class="topbar" aria-label="章节导航">
+  <div class="topbar-inner">
+    <span class="brand"><span class="brand-mark"></span>A 股长线基本面研究工具箱</span>
+    <div class="nav-links">
+      <a href="#s1">一手披露</a>
+      <a href="#s2">券商研报</a>
+      <a href="#s3">估值数据</a>
+      <a href="#s4">宏观验证</a>
+      <a href="#s5">讨论社区</a>
+      <a href="#s6">研究工作流</a>
+      <a href="#tips">使用提示</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-kicker">2026 年 11 月整理 · 免费网站清单</span>
+      <h1>A 股长线基本面研究：<br>免费网站工具箱</h1>
+      <p class="hero-lead">做 A 股深度基本面和长线研究，有一套非常成熟的免费网站组合，按研究环节分类如下。</p>
+      <div class="hero-meta">
+        <p>整理时间：2026 年 11 月｜对应美股的 <strong>SEC</strong>（官方披露）、<strong>Yahoo Finance</strong>（综合数据）与 <strong>Seeking Alpha</strong>（研报分析）</p>
+        <p>说明：以下链接均为各平台官网主页，可直接点击访问。部分网站完整功能需注册，但基础查询/下载通常免费。</p>
+      </div>
+    </div>
+    <aside class="index-card" aria-label="章节索引">
+      <p class="index-card-title">按研究环节分类 · 19 个平台</p>
+      <ul class="index-list">
+        <li><a href="#s1"><span class="index-num">01</span><span>一手财报与公告</span><span class="index-sub">6</span></a></li>
+        <li><a href="#s2"><span class="index-num">02</span><span>券商深度研报</span><span class="index-sub">3</span></a></li>
+        <li><a href="#s3"><span class="index-num">03</span><span>财务数据与估值</span><span class="index-sub">5</span></a></li>
+        <li><a href="#s4"><span class="index-num">04</span><span>宏观与行业验证</span><span class="index-sub">4</span></a></li>
+        <li><a href="#s5"><span class="index-num">05</span><span>投资者讨论社区</span><span class="index-sub">1</span></a></li>
+        <li><a href="#s6"><span class="index-num">06</span><span>免费研究工作流</span><span class="index-sub">4 步</span></a></li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <label class="search-label" for="q">检索平台</label>
+    <input id="q" class="search-input" type="search" placeholder="输入平台名称、用途或网址关键词，如 ROE、年报、估值、巨潮……" autocomplete="off">
+    <span class="result-count" id="count" aria-live="polite">共 19 个平台</span>
+  </div>
+  <p class="empty-state" id="empty">没有匹配的平台，试试其他关键词。</p>
+
+  <section class="section reveal" id="s1">
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <div>
+        <h2>最权威的一手财报与公告<span class="analogy">SEC EDGAR</span></h2>
+        <p class="section-desc">做长线基本面研究，直接看原始年报、半年报和董事会公告是最可靠的，避免二手数据失真。</p>
+      </div>
+    </div>
+    <div class="tool-grid">
+      <article class="tool-card is-featured" data-search="巨潮资讯网 中国证监会指定 上市公司信息披露 官方平台 PDF 年报 季报 招股说明书 重大合同 定增 回购公告 机构调研纪要 关键词检索">
+        <div class="tool-top"><h3 class="tool-name">巨潮资讯网</h3><span class="tool-tag">官方指定披露</span></div>
+        <p class="tool-desc"><strong>中国证监会指定的上市公司信息披露官方平台</strong>。免费下载所有 A 股（及港股）上市公司的原始 PDF 年报、季报、招股说明书、重大合同、定增/回购公告、机构调研纪要。支持按关键词在全市场公告里检索，非常实用。</p>
+        <a class="tool-link" href="https://www.cninfo.com.cn/" target="_blank" rel="noopener">https://www.cninfo.com.cn/</a>
+      </article>
+      <article class="tool-card" data-search="上海证券交易所 公告 问询函 公司回复 e互动 董秘 官方回复">
+        <div class="tool-top"><h3 class="tool-name">上海证券交易所</h3></div>
+        <p class="tool-desc">看公告、交易所<strong>问询函及公司回复</strong>（往往能挖出财报里没写细的业务风险或真实经营细节），以及 <strong>e互动</strong> 平台上董秘对散户提问的官方回复。</p>
+        <a class="tool-link" href="https://www.sse.com.cn/" target="_blank" rel="noopener">https://www.sse.com.cn/</a>
+      </article>
+      <article class="tool-card" data-search="深圳证券交易所 公告 互动易 董秘 官方回复">
+        <div class="tool-top"><h3 class="tool-name">深圳证券交易所</h3></div>
+        <p class="tool-desc">同上；其 <strong>互动易</strong> 平台可直接看到董秘对投资者提问的官方回复。</p>
+        <a class="tool-link" href="https://www.szse.cn/" target="_blank" rel="noopener">https://www.szse.cn/</a>
+      </article>
+      <article class="tool-card" data-search="北京证券交易所 北交所 公告 监管信息披露">
+        <div class="tool-top"><h3 class="tool-name">北京证券交易所</h3></div>
+        <p class="tool-desc">北交所上市公司公告与监管信息披露。</p>
+        <a class="tool-link" href="https://www.bse.cn/" target="_blank" rel="noopener">https://www.bse.cn/</a>
+      </article>
+      <article class="tool-card" data-search="互动易 深交所 投资者关系互动平台 董秘答复">
+        <div class="tool-top"><h3 class="tool-name">互动易（深交所）</h3></div>
+        <p class="tool-desc">深交所投资者关系互动平台，直接查看董秘答复。</p>
+        <a class="tool-link" href="https://irm.cninfo.com.cn/" target="_blank" rel="noopener">https://irm.cninfo.com.cn/</a>
+      </article>
+      <article class="tool-card" data-search="e互动 上交所 投资者关系互动平台 董秘答复">
+        <div class="tool-top"><h3 class="tool-name">e互动（上交所）</h3></div>
+        <p class="tool-desc">上交所投资者关系互动平台，直接查看董秘答复。</p>
+        <a class="tool-link" href="https://sns.sse.com.cn/" target="_blank" rel="noopener">https://sns.sse.com.cn/</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section reveal" id="s2">
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <div>
+        <h2>券商深度研报与行业研究<span class="analogy">Seeking Alpha / 机构研报库</span></h2>
+        <p class="section-desc">看行业格局、商业模式拆解和盈利预测，券商的"深度报告"是极佳的免费学习资料。</p>
+      </div>
+    </div>
+    <div class="tool-grid">
+      <article class="tool-card is-featured" data-search="东方财富网 研报中心 完全免费 无需复杂注册 券商 个股研报 行业研报 宏观策略 PDF">
+        <div class="tool-top"><h3 class="tool-name">东方财富网 - 研报中心</h3><span class="tool-tag">完全免费</span></div>
+        <p class="tool-desc"><strong>完全免费、无需复杂注册</strong>，汇集国内主流券商的个股研报、行业研报、宏观策略，可直接在线阅读或下载 PDF。</p>
+        <a class="tool-link" href="https://data.eastmoney.com/report/" target="_blank" rel="noopener">https://data.eastmoney.com/report/</a>
+      </article>
+      <article class="tool-card" data-search="萝卜投研 通联数据 研报 数据图表 盈利预测汇总 产业链图谱 结构化提取">
+        <div class="tool-top"><h3 class="tool-name">萝卜投研</h3></div>
+        <p class="tool-desc">通联数据旗下投研平台，免费额度足够日常使用。亮点是把研报里的<strong>数据图表、盈利预测汇总、产业链图谱</strong>做了结构化提取，找行业数据和对比非常省时间。</p>
+        <a class="tool-link" href="https://robo.datayes.com/" target="_blank" rel="noopener">https://robo.datayes.com/</a>
+      </article>
+      <article class="tool-card" data-search="慧博投研资讯 老牌 研报聚合 行业深度报告 积分 付费">
+        <div class="tool-top"><h3 class="tool-name">慧博投研资讯</h3></div>
+        <p class="tool-desc">老牌研报聚合网站，行业深度报告非常全（部分报告免费，部分需积分或付费，但日常找经典深度研报够用）。</p>
+        <a class="tool-link" href="https://www.hibor.com.cn/" target="_blank" rel="noopener">https://www.hibor.com.cn/</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section reveal" id="s3">
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <div>
+        <h2>财务数据可视化与历史估值<span class="analogy">Yahoo Finance + Morningstar</span></h2>
+        <p class="section-desc">看一家公司过去 5～10 年的 ROE、毛利率、自由现金流、历史 PE/PB 分位，用图表工具比自己翻表格快得多。</p>
+      </div>
+    </div>
+    <div class="tool-grid">
+      <article class="tool-card is-featured" data-search="乌龟量化 长线价值投资 历史 PE PB 百分位曲线 历年 ROE 股息率 财务指标走势图 估值">
+        <div class="tool-top"><h3 class="tool-name">乌龟量化</h3><span class="tool-tag">历史估值分位</span></div>
+        <p class="tool-desc">对长线价值投资者非常友好，免费提供个股和指数的<strong>历史 PE/PB 百分位曲线、历年 ROE、股息率、财务指标走势图</strong>，一眼看出当前估值处于历史什么位置。</p>
+        <a class="tool-link" href="https://www.wglh.com/" target="_blank" rel="noopener">https://www.wglh.com/</a>
+      </article>
+      <article class="tool-card" data-search="亿牛网 个股 指数 历史估值分位 ROE 股息率 可视化">
+        <div class="tool-top"><h3 class="tool-name">亿牛网</h3></div>
+        <p class="tool-desc">同上，专注个股与指数的历史估值分位、ROE、股息率可视化，风格简洁。</p>
+        <a class="tool-link" href="https://eniu.com/" target="_blank" rel="noopener">https://eniu.com/</a>
+      </article>
+      <article class="tool-card" data-search="同花顺 i问财 自然语言选股 查数据 连续5年ROE大于15% 资产负债率 消费股 财务数据对比表">
+        <div class="tool-top"><h3 class="tool-name">同花顺 i问财</h3><span class="tool-tag">自然语言选股</span></div>
+        <p class="tool-desc"><strong>自然语言选股与查数据神器</strong>。可直接像聊天一样输入条件，如"连续5年ROE大于15%且资产负债率低于50%的消费股"，自动筛选并列出财务数据对比表，基础功能免费。</p>
+        <a class="tool-link" href="https://www.iwencai.com/" target="_blank" rel="noopener">https://www.iwencai.com/</a>
+      </article>
+      <article class="tool-card" data-search="理杏仁 财务数据清洗 指数估值 深度财务对比 导出 收费">
+        <div class="tool-top"><h3 class="tool-name">理杏仁</h3></div>
+        <p class="tool-desc">财务数据清洗和指数估值口碑极佳（基础数据免费，深度财务对比和导出部分收费）。</p>
+        <a class="tool-link" href="https://www.lixinger.com/" target="_blank" rel="noopener">https://www.lixinger.com/</a>
+      </article>
+      <article class="tool-card" data-search="果仁网 指数估值查询 整体市场水位">
+        <div class="tool-top"><h3 class="tool-name">果仁网</h3></div>
+        <p class="tool-desc">指数估值查询免费，适合看整体市场水位。</p>
+        <a class="tool-link" href="https://guorn.com/" target="_blank" rel="noopener">https://guorn.com/</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section reveal" id="s4">
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <div>
+        <h2>宏观经济与行业验证<span class="analogy">交叉验证基本面</span></h2>
+        <p class="section-desc">长线研究不能只听上市公司自己说，还需要用官方宏观和行业数据交叉验证。</p>
+      </div>
+    </div>
+    <div class="tool-grid">
+      <article class="tool-card" data-search="国家统计局 GDP CPI PPI PMI 社零总额 工业增加值 行业景气度 产量 利润增速">
+        <div class="tool-top"><h3 class="tool-name">国家统计局</h3><span class="tool-tag">官方宏观</span></div>
+        <p class="tool-desc">查 GDP、CPI/PPI、PMI、社零总额、工业增加值以及各细分行业的产量和利润增速，判断行业景气度。</p>
+        <a class="tool-link" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">https://www.stats.gov.cn/</a>
+      </article>
+      <article class="tool-card" data-search="中国人民银行 货币政策 社融规模 M1 M2 增速 利率走势 宏观流动性周期">
+        <div class="tool-top"><h3 class="tool-name">中国人民银行</h3><span class="tool-tag">官方货币</span></div>
+        <p class="tool-desc">看货币政策、社融规模、M1/M2 增速和利率走势，把握宏观流动性周期。</p>
+        <a class="tool-link" href="http://www.pbc.gov.cn/" target="_blank" rel="noopener">http://www.pbc.gov.cn/</a>
+      </article>
+      <article class="tool-card" data-search="天眼查 排雷 背景调查 股权穿透 实控人关联企业 子公司分布 司法诉讼 环保处罚">
+        <div class="tool-top"><h3 class="tool-name">天眼查</h3></div>
+        <p class="tool-desc">做"排雷"和背景调查：查股权穿透、实控人关联企业、子公司分布、司法诉讼或环保处罚记录（基础免费版）。</p>
+        <a class="tool-link" href="https://www.tianyancha.com/" target="_blank" rel="noopener">https://www.tianyancha.com/</a>
+      </article>
+      <article class="tool-card" data-search="企查查 企业工商 风险信息查询 基础免费版 排雷">
+        <div class="tool-top"><h3 class="tool-name">企查查</h3></div>
+        <p class="tool-desc">同上，企业工商与风险信息查询（基础免费版）。</p>
+        <a class="tool-link" href="https://www.qichacha.com/" target="_blank" rel="noopener">https://www.qichacha.com/</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section reveal" id="s5">
+    <div class="section-head">
+      <div class="section-num">05</div>
+      <div>
+        <h2>投资者深度讨论社区</h2>
+      </div>
+    </div>
+    <div class="tool-grid">
+      <article class="tool-card" data-search="雪球 长线价值投资者 社区 精华 高赞 商业模式拆解 财报读书笔记 调研纪要 多空分歧">
+        <div class="tool-top"><h3 class="tool-name">雪球</h3><span class="tool-tag">长线价值投资者社区</span></div>
+        <p class="tool-desc">国内长线价值投资者最集中的社区。在具体个股讨论区按"精华/高赞"筛选，经常能看到资深投资者写的<strong>长文商业模式拆解、财报读书笔记和调研纪要</strong>（注意过滤掉短线情绪吵架贴）。</p>
+        <a class="tool-link" href="https://xueqiu.com/" target="_blank" rel="noopener">https://xueqiu.com/</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section reveal" id="s6">
+    <div class="section-head">
+      <div class="section-num">06</div>
+      <div>
+        <h2>推荐的一套免费研究工作流</h2>
+        <p class="section-desc">从初筛标的到判断买卖时机，按环节组合使用上述免费网站。</p>
+      </div>
+    </div>
+    <ol class="workflow">
+      <li class="step">
+        <div class="step-node">1</div>
+        <div class="step-body">
+          <h3 class="step-title">初筛找标的</h3>
+          <p class="step-text">用 <strong>同花顺 i问财</strong> 设好 ROE、现金流、负债率条件筛出池子。</p>
+          <div class="step-links"><a href="https://www.iwencai.com/" target="_blank" rel="noopener">https://www.iwencai.com/ ↗</a></div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-node">2</div>
+        <div class="step-body">
+          <h3 class="step-title">看行业与商业模式</h3>
+          <p class="step-text">去 <strong>东方财富研报中心</strong> 或 <strong>萝卜投研</strong> 搜 2～3 篇该行业的"深度报告"快速入门。</p>
+          <div class="step-links">
+            <a href="https://data.eastmoney.com/report/" target="_blank" rel="noopener">https://data.eastmoney.com/report/ ↗</a>
+            <a href="https://robo.datayes.com/" target="_blank" rel="noopener">https://robo.datayes.com/ ↗</a>
+          </div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-node">3</div>
+        <div class="step-body">
+          <h3 class="step-title">抠细节与排雷</h3>
+          <p class="step-text">去 <strong>巨潮资讯网</strong> 下载近 3 年年报（重点读"管理层讨论与分析"和财务附注），配合 <strong>雪球</strong> 高赞长文看多空双方核心分歧。</p>
+          <div class="step-links">
+            <a href="https://www.cninfo.com.cn/" target="_blank" rel="noopener">https://www.cninfo.com.cn/ ↗</a>
+            <a href="https://xueqiu.com/" target="_blank" rel="noopener">https://xueqiu.com/ ↗</a>
+          </div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-node">4</div>
+        <div class="step-body">
+          <h3 class="step-title">定买卖时机</h3>
+          <p class="step-text">用 <strong>亿牛网 / 乌龟量化</strong> 看过去 5～10 年的 PE/PB 分位和股息率，等估值合理再下手。</p>
+          <div class="step-links">
+            <a href="https://eniu.com/" target="_blank" rel="noopener">https://eniu.com/ ↗</a>
+            <a href="https://www.wglh.com/" target="_blank" rel="noopener">https://www.wglh.com/ ↗</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="tips" id="tips">
+      <h2 style="font-family:var(--font-heading);font-size:18px;margin:0 0 16px;color:var(--text)">使用提示</h2>
+      <ul>
+        <li>一手信息优先：<strong>公告 &gt; 研报 &gt; 社区观点</strong>，社区内容仅作多空分歧参考，不作为事实依据。</li>
+        <li>估值分位与股息率判断买点时，注意配合"股息率 − 10 年期国债收益率"的利差，警惕股价大跌导致的"假高息"价值陷阱。</li>
+        <li>所有链接为官网主页；如遇访问异常，可在搜索引擎中按平台名称检索最新入口。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>由 WorkBuddy 资料库生成 · 整理时间：2026 年 11 月</footer>
+</main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.06 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  var input = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.tool-card'));
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  function filter() {
+    var kw = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var hay = (card.getAttribute('data-search') + ' ' + card.textContent + ' ' +
+                 (card.querySelector('a') ? card.querySelector('a').getAttribute('href') : '')).toLowerCase();
+      var ok = !kw || hay.indexOf(kw) !== -1;
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = kw ? ('匹配 ' + shown + ' / ' + cards.length + ' 个平台') : ('共 ' + cards.length + ' 个平台');
+    empty.classList.toggle('show', shown === 0);
+  }
+  input.addEventListener('input', filter);
+})();
+</script>
+</body>
+</html>
